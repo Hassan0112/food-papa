@@ -1,0 +1,85 @@
+<header class="admin-header" aria-label="Top header">
+  <%# -------------------------------
+     # Sidebar toggle (mobile)
+     # - JS reads data-role="sidebar-toggle"
+     # ------------------------------- %>
+  <button class="admin-header__burger"
+          type="button"
+          data-role="sidebar-toggle"
+          aria-label="Open menu"
+          aria-controls="sidebar"
+          aria-expanded="false">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+
+  <%# -------------------------------
+     # Header title
+     # - admin.js can overwrite this via data-page-title markers
+     # ------------------------------- %>
+  <div class="admin-header__left">
+    <div class="admin-header__title">Admin</div>
+  </div>
+
+  <%# -------------------------------
+     # Right actions: notifications, theme toggle, profile dropdown
+     # ------------------------------- %>
+  <div class="admin-header__right">
+    <%# Notifications (UI badge placeholder) %>
+    <button class="icon-btn" type="button" aria-label="Notifications">
+      <i class="fa-regular fa-bell" aria-hidden="true"></i>
+      <span class="badge icon-btn__badge" aria-label="3 unread notifications">3</span>
+    </button>
+
+    <%# Dark mode toggle (admin.js reads data-role="theme-toggle") %>
+    <button class="icon-btn" type="button" data-role="theme-toggle" aria-label="Toggle dark mode">
+      <i class="fa-regular fa-moon" aria-hidden="true"></i>
+    </button>
+
+    <%# -------------------------------
+       # Profile dropdown (functional via admin.js)
+       # - Button: data-role="profile-btn"
+       # - Menu:   data-role="profile-menu"
+       # ------------------------------- %>
+    <div class="dropdown" data-role="profile-dropdown">
+      <button class="icon-btn"
+              type="button"
+              data-role="profile-btn"
+              aria-label="User menu"
+              aria-haspopup="menu"
+              aria-expanded="false">
+        <i class="fa-regular fa-user" aria-hidden="true"></i>
+      </button>
+
+      <div class="dropdown__menu"
+           data-role="profile-menu"
+           role="menu"
+           data-state="closed"
+           aria-label="Profile menu">
+        <%# Devise default profile edit page %>
+        <%= link_to "Profile",
+              edit_user_registration_path,
+              class: "dropdown__item",
+              role: "menuitem",
+              tabindex: 0 %>
+
+        <%# Replace this with your real settings route when available %>
+        <%# Settings page (Admin) %>
+        <%= link_to "Settings",
+              admin_settings_path,
+              class: "dropdown__item",
+              role: "menuitem",
+              tabindex: 0,
+              data: { turbo_frame: "admin_content", turbo_action: "advance" } %>
+
+        <%# Logout (Devise) - Turbo-safe delete %>
+        <%= link_to "Logout",
+              destroy_user_session_path,
+              method: :delete,
+              data: { turbo: false },
+              class: "dropdown__item",
+              role: "menuitem",
+              tabindex: 0 %>
+      </div>
+    </div>
+  </div>
+</header>

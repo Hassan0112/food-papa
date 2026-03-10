@@ -1,0 +1,83 @@
+<!-- Navbar -->
+<nav class="navbar" id="mainNavbar">
+  <div class="brand">
+    <i class="fa-solid fa-burger brand-icon" aria-hidden="true"></i>
+    <span class="brand">FOOD PAPA</span>
+  </div>
+
+  <!-- MOBILE TOGGLE BUTTON -->
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <div class="nav-links">
+    <% if user_signed_in? && current_user.rider? %>
+      <!-- Rider-only nav -->
+      <%= link_to "AVAILABLE ORDERS", rider_orders_path, class: "nav-link" %>
+      <%= link_to "MY ACTIVE ORDERS", my_orders_rider_orders_path, class: "nav-link" %>
+    <% else %>
+      <!-- Normal user nav -->
+      <%= link_to "HOME", root_path, class: "nav-link" %>
+      <a href="#book-table" class="nav-link">BOOK TABLE</a>
+      <%= link_to "MY ORDERS", orders_path, class: "nav-link" %>
+    <% end %>
+  </div>
+
+  <div class="right-nav">
+    <div class="nav-icons">
+
+      <% if user_signed_in? && current_user.rider? %>
+        <!-- Rider Dashboard Icon -->
+        <%= link_to rider_orders_path, class: "rider-dashboard-btn", title: "Rider Dashboard" do %>
+          <i class="fa-solid fa-motorcycle"></i>
+        <% end %>
+      <% end %>
+
+      <!-- USER DROPDOWN (keep for both) -->
+      <div class="user-menu">
+        <div class="user-dropdown-wrapper" data-user-dropdown>
+          <button type="button"
+                  class="user-icon-btn"
+                  aria-label="User menu"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  data-user-dropdown-button>
+            <i class="fa-solid fa-user user-icon"></i>
+          </button>
+
+          <div class="user-dropdown" data-user-dropdown-menu>
+            <% if user_signed_in? %>
+              <span class="user-email"><%= current_user.email %></span>
+
+              <%= link_to "Sign out",
+                    destroy_user_session_path,
+                    data: { turbo_method: :delete },
+                    class: "dropdown-link" %>
+            <% else %>
+              <%= link_to "Sign In", new_user_session_path, class: "dropdown-link" %>
+              <%= link_to "Sign Up", new_user_registration_path, class: "dropdown-link" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <% unless user_signed_in? && current_user.rider? %>
+        <!-- CART (hide on rider pages / rider role) -->
+        <div class="cart-wrapper">
+          <button id="cartToggle" class="cart-icon-btn" type="button">
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <span id="cartCount" class="cart-badge <%= (session[:cart]&.values&.sum || 0) > 0 ? "" : "hidden" %>">
+              <%= (session[:cart]&.values&.sum || 0) > 0 ? (session[:cart].values.sum) : "" %>
+            </span>
+          </button>
+
+          <div id="cartDropdown" class="cart-dropdown hidden">
+            <%= render "home/mini_cart" %>
+          </div>
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+</nav>

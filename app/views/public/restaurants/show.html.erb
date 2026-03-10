@@ -1,0 +1,95 @@
+<%# ============================================================
+  # Public Restaurant Show (Foodpanda-style)
+  # - Reuses Home CSS classes so design remains consistent
+  # - Top: Restaurant header (name, cuisine/type, etc.)
+  # - Bottom: Menu section (same structure as home#index)
+  # ============================================================ %>
+
+<div class="page-container">
+
+  <%# ---------------------------
+     # Restaurant Header / Hero-lite
+     # (Keep class names aligned with your existing CSS patterns)
+     # --------------------------- %>
+  <section class="about-section" style="padding-top: 40px;">
+    <div class="about-container">
+
+      <div class="about-image">
+        <%# If you later add restaurant logo/cover in ActiveStorage, swap here %>
+        <% if @restaurant.image.attached? %>
+          <%= image_tag @restaurant.image, alt: @restaurant.name %>
+        <% else %>
+          <%= image_tag "default_food.avif", alt: @restaurant.name %>
+        <% end %>
+      </div>
+
+      <div class="about-content">
+        <h2><%= @restaurant.name %></h2>
+
+        <%# Optional: cuisine / category field if you have it, else fallback %>
+        <p>
+          <strong><%= @restaurant.try(:category).presence || "Food" %></strong>
+        </p>
+
+        <%# Optional meta row - you can extend later (delivery fee, min order, rating) %>
+        <p>
+          Explore the menu and place your order.
+        </p>
+
+        <a href="#menu" class="about-btn">View Menu</a>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<%# ============================================================
+  # Menu Section (same structure as home#index)
+  # ============================================================ %>
+<section class="menu-section" id="menu" data-menu-root data-initial-cards="9">
+  <div class="menu-container">
+
+    <h2 class="menu-title">Menu</h2>
+
+    <div class="menu-search">
+      <input type="text" id="searchInput" placeholder="Search food...">
+    </div>
+
+    <div class="menu-filters">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="burger">Burger</button>
+      <button class="filter-btn" data-category="pizza">Pizza</button>
+      <button class="filter-btn" data-category="pasta">Pasta</button>
+      <button class="filter-btn" data-category="fries">Fries</button>
+    </div>
+
+    <div class="menu-grid">
+      <% @menu_items.each do |item| %>
+        <%= render partial: "home/menu_card", locals: {
+          category: item.category,
+          image: (item.respond_to?(:image) ? item.image : nil), # works with ActiveStorage variant too
+          restaurant_name: @restaurant.name,
+          item_name: item.name,
+          price: item.price,
+          item_id: item.id
+        } %>
+      <% end %>
+
+      <% if @menu_items.blank? %>
+        <p style="color:#fff; opacity:.8;">No menu items available right now.</p>
+      <% end %>
+    </div>
+
+    <div class="view-more-container">
+      <button id="viewMoreBtn" class="view-more-btn">View More</button>
+    </div>
+
+  </div>
+</section>
+
+<%# ==================================================
+  # Cart Popup Overlay (best practice: shared partial)
+  # - Keep IDs/classes unchanged
+  # ================================================== %>
+<%= render "shared/cart_popup" %>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Food Popup</title>
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <!-- Home theme CSS (the one your design depends on) -->
+    <%= stylesheet_link_tag "home", media: "all", "data-turbo-track": "reload" %>
+
+    <!-- Keep application CSS if you use it elsewhere -->
+    <%= stylesheet_link_tag "application", media: "all", "data-turbo-track": "reload" %>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          referrerpolicy="no-referrer" />
+
+    <!-- Importmap (must exist for your popup/cart JS to bind) -->
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <%# Optional: If you already have a shared navbar in your app, keep it consistent %>
+    <%= render "shared/navbar" if lookup_context.exists?("shared/_navbar") %>
+
+    <%# Flash messages (optional) %>
+    <%= render "shared/messages" if lookup_context.exists?("shared/_messages") %>
+
+    <%= yield %>
+
+    <%# Cart popup should be global for Public pages (Home + Restaurant show) %>
+    <%= render "shared/cart_popup" %>
+  </body>
+</html>

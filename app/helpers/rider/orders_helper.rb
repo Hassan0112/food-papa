@@ -1,0 +1,2 @@
+module Rider::OrdersHelper
+end

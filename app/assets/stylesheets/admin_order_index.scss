@@ -1,0 +1,52 @@
+/* ---------------------------------------------
+   Orders: Status badge colors
+   - Reuses fd-role-badge pill base
+---------------------------------------------- */
+.fd-order-status-pending {
+  background: #f59e0b; /* amber */
+  color: #111827;
+}
+
+.fd-order-status-preparing {
+  background: #2563eb; /* blue */
+}
+
+.fd-order-status-ready_for_pickup {
+  background: #2563eb; /* blue */
+}
+
+.fd-order-status-assigned {
+  background: #2563eb; /* blue */
+}
+
+.fd-order-status-picked_up {
+  background: #2563eb; /* blue */
+}
+
+.fd-order-status-out_for_delivery {
+  background: #0ea5e9; /* sky */
+}
+
+.fd-order-status-delivered {
+  background: #16a34a; /* green */
+}
+
+.fd-order-status-cancelled {
+  background: #dc2626; /* red */
+}
+
+/* ---------------------------------------------
+   Orders: Payment badge colors
+---------------------------------------------- */
+.fd-payment-paid {
+  background: #16a34a; /* green */
+}
+
+.fd-payment-unpaid {
+  background: #dc2626; /* red */
+}
+
+.fd-payment-pending {
+  background: #f59e0b; /* amber */
+  color: #111827;
+}

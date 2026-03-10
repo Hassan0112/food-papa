@@ -1,0 +1,28 @@
+<section class="menu-section" id="restaurants">
+  <div class="menu-container">
+    <h2 class="menu-title">Restaurants</h2>
+
+    <div class="menu-grid">
+      <% @restaurants.each do |r| %>
+        <%= link_to public_restaurant_path(r),
+              class: "menu-card",
+              data: { category: (r.food_type.to_s.parameterize.presence || "all") } do %>
+          <div class="menu-img">
+            <% if r.image.attached? %>
+              <%= image_tag r.image, alt: r.name, loading: "lazy" %>
+            <% else %>
+              <%= image_tag "default_food.avif", alt: r.name, loading: "lazy" %>
+            <% end %>
+          </div>
+
+          <div class="menu-content">
+            <h3 class="menu-restaurant"><%= r.name %></h3>
+
+            <%# Cuisine/type field: adjust attribute name to your DB (e.g. r.cuisine / r.category) %>
+            <p class="menu-item-name"><%= r.respond_to?(:cuisine) ? (r.cuisine.presence || "Food") : "Food" %></p>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</section>

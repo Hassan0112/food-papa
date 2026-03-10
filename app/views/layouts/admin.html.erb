@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html data-theme="light">
+  <head>
+    <title>Admin Portal</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "admin_dashboard", media: "all", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", media: "all", "data-turbo-track": "reload" %>
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      referrerpolicy="no-referrer" />
+
+    <%= javascript_importmap_tags %>
+    <%= javascript_include_tag "chartkick" %>
+    <%= javascript_include_tag "Chart.bundle" %>
+  </head>
+
+  <body  data-order-notifications="true" class="admin admin-theme">
+    <div class="admin-shell">
+      <div class="admin-backdrop" data-role="sidebar-backdrop" aria-hidden="true"></div>
+
+      <%= render "admin/shared/sidebar" %>
+
+      <main class="admin-main">
+        <%= render "admin/shared/header" %>
+
+        <% unless devise_controller? %>
+          <%= render "shared/messages" %>
+        <% end %>
+
+        <%= turbo_frame_tag "admin_content" do %>
+          <%= yield %>
+        <% end %>
+
+        <%= javascript_import_module_tag "admin" %>
+      </main>
+    </div>
+  </body>
+</html>

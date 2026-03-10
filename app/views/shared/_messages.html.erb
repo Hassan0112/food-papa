@@ -1,0 +1,14 @@
+
+<% flash.each do |key, message| %>
+  <% next if message.blank? %>
+
+  <% css_class =
+    case key.to_s
+    when "notice" then "flash flash--notice"
+    when "alert"  then "flash flash--alert"
+    else "flash"
+    end
+  %>
+
+  <div class="<%= css_class %>"><%= message %></div>
+<% end %>

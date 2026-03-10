@@ -1,0 +1,27 @@
+<%# 
+  KPI = Key Performance Indicators
+  Expects locals:
+    - title: String
+    - subtitle: String (optional)
+    - kpis: Array<Hash> with keys: :label, :value, :meta (optional)
+%>
+
+<div class="admin-page-head" style="margin-bottom: 1rem;">
+  <h1 class="admin-h1"><%= title %></h1>
+  <% if subtitle.present? %>
+    <p class="admin-muted"><%= subtitle %></p>
+  <% end %>
+</div>
+
+<section class="metrics-grid" aria-label="Key Performance Indicators">
+  <% kpis.each do |kpi| %>
+    <div class="card">
+      <div class="card__title"><%= kpi[:label] %></div>
+      <p class="card__value"><%= kpi[:value] %></p>
+
+      <% if kpi[:meta].present? %>
+        <div class="card__meta"><%= kpi[:meta] %></div>
+      <% end %>
+    </div>
+  <% end %>
+</section>

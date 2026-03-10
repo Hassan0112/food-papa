@@ -1,0 +1,48 @@
+<div class="admin-container dashboard">
+  <%# -------------------------------
+     # Page header + KPI cards (real DB snapshot)
+     # Expects: @kpis from Admin::AnalyticsController
+     # ------------------------------- %>
+  <%= render "admin/shared/kpi_cards",
+    title: "Analytics",
+    subtitle: "Track daily revenue, popular items, and order trends",
+    kpis: @kpis %>
+
+  <%# -------------------------------
+     # Charts grid (Chartkick)
+     # Uses: @daily_revenue, @top_items, @status_distribution
+     # ------------------------------- %>
+  <section class="mid-grid" aria-label="Analytics charts" style="margin-top: 1rem;">
+    <div class="chart-placeholder">
+      <div class="chart-placeholder__header">
+        <div class="chart-placeholder__title">Daily Revenue (Delivered Orders)</div>
+      </div>
+
+      <div class="chart-placeholder__body">
+        <%= line_chart @daily_revenue, height: "300px", colors: ["#2563eb"], prefix: "$" %>
+      </div>
+    </div>
+
+    <div class="chart-placeholder">
+      <div class="chart-placeholder__header">
+        <div class="chart-placeholder__title">Top 10 Menu Items</div>
+      </div>
+
+      <div class="chart-placeholder__body">
+        <%= bar_chart @top_items, height: "300px", colors: ["#10b981"] %>
+      </div>
+    </div>
+
+    <div class="chart-placeholder">
+      <div class="chart-placeholder__header">
+        <div class="chart-placeholder__title">Order Status Distribution</div>
+      </div>
+
+      <div class="chart-placeholder__body">
+        <%= pie_chart @status_distribution,
+          height: "300px",
+          colors: ["#2563eb", "#d97706", "#6b7280", "#16a34a", "#dc2626"] %>
+      </div>
+    </div>
+  </section>
+</div>

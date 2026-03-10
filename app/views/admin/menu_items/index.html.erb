@@ -1,0 +1,64 @@
+<div class="mi-wrapper">
+
+  <!-- Header -->
+  <div class="mi-header">
+    <div>
+      <h1 class="mi-title">Menu Items</h1>
+      <p class="mi-subtitle">Manage, import, and export restaurant menu items</p>
+    </div>
+
+    <div class="mi-actions">
+      <%= link_to "⬇ Download CSV",
+                  export_admin_menu_items_path,
+                  class: "mi-btn mi-btn-download" %>
+
+      <%= form_with url: import_admin_menu_items_path,
+                    method: :post,
+                    multipart: true,
+                    local: true,
+                    class: "mi-upload-form" do |f| %>
+
+        <label class="mi-filebox">
+          <span>📄 Choose CSV</span>
+          <%= f.file_field :file, accept: ".csv", class: "mi-file-input" %>
+        </label>
+
+        <%= f.submit "⬆ Upload CSV", class: "mi-btn mi-btn-upload" %>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="mi-table-card">
+    <table class="mi-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Restaurant</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @menu_items.each do |item| %>
+          <tr>
+            <td><%= item.name %></td>
+            <td><%= item.category %></td>
+            <td><%= number_to_currency(item.price) %></td>
+
+            <td>
+              <span class="mi-status mi-status-<%= item.status %>">
+                <%= item.status.capitalize %>
+              </span>
+            </td>
+
+            <td><%= item.restaurant.name %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+</div>

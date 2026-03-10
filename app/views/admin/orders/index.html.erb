@@ -1,0 +1,99 @@
+<div class="admin-container dashboard">
+  <%# -------------------------------
+     # Page header (same pattern as Users page)
+     # - data-page-title is used by admin.js to sync header title
+     # ------------------------------- %>
+  <div data-page-title="Orders" hidden></div>
+
+  <%# -------------------------------
+     # KPI cards (same component used on Users page)
+     # Expects: @kpis from controller
+     # ------------------------------- %>
+  <%= render "admin/shared/kpi_cards",
+    title: "Orders",
+    subtitle: "Operational overview of all orders in the system",
+    kpis: @kpis %>
+
+  <%# -------------------------------
+     # Orders table card (same "table-wrap" style as Users page)
+     # - Keep consistent toolbar layout
+     # - Uses badge-style status + payment + action button
+     # - Uses paginated collection (@orders), so counter is "page size"
+     # ------------------------------- %>
+  <div class="table-wrap" style="margin-top: 1rem;">
+    <div class="table-toolbar">
+      <strong>All Orders</strong>
+
+      <%# Quick counter (shows orders on current page due to pagination) %>
+      <span class="admin-muted"><%= @orders.size %> orders (page)</span>
+    </div>
+
+    <table class="table" aria-label="Orders table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Payment</th>
+          <th>Placed At</th>
+          <th style="text-align:right;">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td><%= order.id %></td>
+
+            <%# Email is the primary identifier, keep it visually strong %>
+            <td class="email-cell"><%= order.user&.email || "—" %></td>
+
+            <td>$<%= order.total_amount %></td>
+
+            <td>
+              <%# Status badge (pill) - relies on CSS class like: .fd-order-status-delivered %>
+              <span class="fd-role-badge fd-order-status-<%= order.status %>">
+                <%= order.status.to_s.humanize %>
+              </span>
+            </td>
+
+            <td>
+              <%# Payment badge (pill)
+                 # NOTE: change `payment_status` if your column name differs
+                 # e.g. order.payment or order.payment_state %>
+              <span class="fd-role-badge fd-payment-<%= order.payment_status %>">
+                <%= order.payment_status.to_s.humanize %>
+              </span>
+            </td>
+
+            <td><%= order.created_at.strftime("%d %b %Y %I:%M %p") %></td>
+
+            <td style="text-align:right;">
+              <%# Action button (pill) - keep it consistent with status badges %>
+              <%= link_to "View",
+                    admin_order_path(order),
+                    class: "fd-action-btn",
+                    aria: { label: "View order #{order.id}" } %>
+            </td>
+          </tr>
+        <% end %>
+
+        <%# Empty state %>
+        <% if @orders.blank? %>
+          <tr>
+            <td colspan="7" class="admin-muted">No orders found.</td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <%# -------------------------------
+       # Pagination controls (Kaminari)
+       # - Keeps navigation inside admin_content turbo frame
+       # ------------------------------- %>
+    <div style="margin-top: 1rem; display:flex; justify-content:center;" data-turbo-frame="admin_content">
+      <%= paginate @orders %>
+    </div>
+  </div>
+</div>

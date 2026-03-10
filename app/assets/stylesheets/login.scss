@@ -1,0 +1,145 @@
+/* Container for flash blocks */
+.flash-stack{
+  max-width: 1200px;
+  margin: 12px auto 0;
+  padding: 0 16px;
+}
+
+/* Auth pages: inside card, no outer spacing */
+.flash-stack--auth{
+  max-width: 100%;
+  margin: 0 0 14px 0;
+  padding: 0;
+}
+
+/* Flash base */
+.flash{
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Notice */
+.flash--notice{
+  background: #e8fff0;
+  color: #14532d;
+  border: 1px solid #86efac;
+}
+
+/* Alert */
+.flash--alert{
+  background: #fff1f2;
+  color: #9f1239;
+  border: 1px solid #fda4af;
+}
+.flash-inline {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.flash-inline--notice {
+  background: #e8fff0;
+  border: 1px solid #b7f0c8;
+  color: #145a2a;
+}
+
+
+
+/* LOGIN FORM CONTAINER */
+.login-container {
+  max-width: 400px;
+  margin: 80px auto;
+  background: #1a1a1a;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  color: #fcbc3a;
+  font-weight: bold;
+}
+
+/* Form groups */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #ddd;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #252525;
+  color: white;
+}
+
+.input-field:focus {
+  border-color: #fcbc3a;
+  box-shadow: 0 0 5px rgba(252, 188, 58, 0.7);
+  outline: none;
+}
+
+/* Remember me */
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* Submit button */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #fcbc3a;
+  color: black;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #ffce45;
+}
+
+/* Devise links */
+.auth-links {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.auth-links a {
+  display: block;
+  color: #fcbc3a;
+  margin-top: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.auth-links a:hover {
+  text-decoration: underline;
+}

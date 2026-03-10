@@ -1,0 +1,12 @@
+<%# app/views/restaurants/dashboard/index.html.erb %>
+
+<div class="admin-container dashboard">
+  <%= render "admin/shared/kpi_cards",
+    title: "Restaurant Portal",
+    subtitle: "Operational snapshot for #{current_restaurant.name}",
+    kpis: @kpis %>
+
+  <div style="margin-top: 16px;">
+    <%= link_to "Manage Menu Items", restaurants_menu_items_path, class: "btn btn-primary" %>
+  </div>
+</div>

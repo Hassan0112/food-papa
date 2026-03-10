@@ -1,0 +1,42 @@
+<h2>Menu Items</h2>
+
+<div class="menu-items-header">
+  <%= link_to "Add New Item", new_menu_item_path, class: "btn-primary" %>
+</div>
+
+<table class="menu-items-table">
+  <thead>
+    <tr>
+      <th>Image</th>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Price</th>
+      <th>Status</th>
+      <th>Restaurant</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @menu_items.each do |item| %>
+      <tr>
+        <td>
+          <% if item.image.present? %>
+            <img src="<%= item.image %>" alt="<%= item.name %>" class="menu-thumb">
+          <% end %>
+        </td>
+        <td><%= item.name %></td>
+        <td><%= truncate(item.description, length: 60) %></td>
+        <td><%= number_to_currency(item.price) %></td>
+        <td><%= item.status %></td>
+        <td><%= item.restaurant&.name %></td>
+        <td>
+          <%= link_to "Edit", edit_menu_item_path(item) %> |
+          <%= link_to "Delete", menu_item_path(item),
+                method: :delete,
+                data: { turbo_method: :delete, turbo_confirm: "Delete this item?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

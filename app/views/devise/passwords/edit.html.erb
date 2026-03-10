@@ -1,0 +1,61 @@
+<div class="login-container">
+
+  <% if flash[:alert].present? %>
+    <div class="flash-inline flash-inline--alert">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <% if flash[:notice].present? %>
+    <div class="flash-inline flash-inline--notice">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <h2>Change your password</h2>
+  <p class="helper-text">
+    Naya password set karein aur confirm karein taa-ke account secure rahe.
+  </p>
+
+  <%= form_for(resource, as: resource_name,
+      url: password_path(resource_name),
+      html: { method: :put }) do |f| %>
+
+    <%= render "devise/shared/error_messages", resource: resource %>
+    <%= f.hidden_field :reset_password_token %>
+
+    <div class="input-group">
+      <%= f.label :password, "New password" %>
+
+      <% if @minimum_password_length %>
+        <small class="helper-hint">
+          Minimum <%= @minimum_password_length %> characters required.
+        </small>
+      <% end %>
+
+      <%= f.password_field :password,
+          autofocus: true,
+          autocomplete: "new-password",
+          class: "input-field" %>
+    </div>
+
+    <div class="input-group">
+      <%= f.label :password_confirmation, "Confirm new password" %>
+      <%= f.password_field :password_confirmation,
+          autocomplete: "new-password",
+          class: "input-field" %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Update Password", class: "login-btn" %>
+    </div>
+
+  <% end %>
+
+  <div class="auth-links">
+    <%= link_to "Back to Login", new_user_session_path %>
+    <span style="margin: 0 8px;">|</span>
+    <%= link_to "Sign up", new_user_registration_path %>
+  </div>
+
+</div>

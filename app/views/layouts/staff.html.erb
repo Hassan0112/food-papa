@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Staff Workspace</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", media: "all" %>
+    <%= javascript_include_tag "application" %>
+  </head>
+
+  <body class="staff-theme">
+    <header>
+      <nav>
+        <%= link_to "Staff Dashboard", staff_root_path %> |
+        <%= link_to "Sign out", destroy_user_session_path, method: :delete %>
+      </nav>
+    </header>
+
+    <% unless devise_controller? %>
+      <%= render "shared/messages" %>
+    <% end %>
+    <main><%= yield %></main>
+  </body>
+</html>

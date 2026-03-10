@@ -1,0 +1,21 @@
+@import "admin_dashboard/admin_variables";
+@import "admin_dashboard/admin_mixins";
+@import "admin_dashboard/admin_layout";
+@import "admin_dashboard/admin_components";
+@import "admin_dashboard/admin_responsive";
+@import "admin_dashboard/admin_profile_res_edit";
+@import "admin_dashboard/admin_settings";
+
+.fd-toast{
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 99999;
+  background: #111;
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  font-size: 14px;
+  max-width: 320px;
+}

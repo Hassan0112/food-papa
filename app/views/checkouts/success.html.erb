@@ -1,0 +1,72 @@
+<div class="success-wrapper">
+
+  <div class="success-card">
+
+    <div class="success-icon">
+      ✔
+    </div>
+
+    <h1>Your Order Is Confirmed!</h1>
+
+    <% if @order.present? %>
+      <p class="success-msg">
+        Thank you, <strong><%= current_user.email %></strong>!  
+        Your delicious food is now being prepared. 🍔🍕
+      </p>
+
+      <div class="order-summary-box">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary-item">
+          <span>Order ID:</span>
+          <strong>#<%= @order.id %></strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Status:</span>
+          <strong class="status <%= @order.status %>"><%= @order.status.capitalize %></strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Total Amount:</span>
+          <strong>$<%= @order.total_amount %></strong>
+        </div>
+
+      </div>
+
+      <h3>Items</h3>
+      <table class="items-table">
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Subtotal</th>
+        </tr>
+
+        <% @order.order_items.each do |item| %>
+          <tr>
+            <td><%= item.menu_item.name %></td>
+            <td><%= item.quantity %></td>
+            <td>$<%= item.unit_price %></td>
+            <td>$<%= item.subtotal %></td>
+          </tr>
+        <% end %>
+      </table>
+
+      <div class="action-buttons">
+        <%= link_to "Track Your Order", order_path(@order), class: "btn primary" %>
+        <%= link_to "Back to Home", root_path, class: "btn secondary" %>
+      </div>
+    <% else %>
+      <p class="success-msg">
+        Payment was successful, but we couldn't find your order details.
+        Please contact support with your payment information.
+      </p>
+      <div class="action-buttons">
+        <%= link_to "Back to Home", root_path, class: "btn primary" %>
+      </div>
+    <% end %>
+
+  </div>
+</div>

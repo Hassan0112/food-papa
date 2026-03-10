@@ -1,0 +1,276 @@
+// app/assets/stylesheets/admin_dashboard/_layout.scss
+
+// Scope everything to admin pages
+body.admin {
+  margin: 0;
+  font-family: var(--ad-font-sans);
+  background: var(--ad-color-bg);
+  color: var(--ad-color-text);
+  text-rendering: optimizeLegibility;
+
+  // Keep public pages clean: only admin gets these global-ish resets
+  * {
+    box-sizing: border-box;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  select {
+    font-family: inherit;
+  }
+
+  // Respect reduced motion
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.admin-shell {
+  min-height: 100vh;
+  display: flex;
+}
+
+// Sidebar (fixed, left-aligned)
+.admin-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: var(--ad-sidebar-width);
+  background: var(--ad-color-surface);
+  border-right: 1px solid var(--ad-color-border);
+  box-shadow: var(--ad-shadow-sm);
+  z-index: 50;
+  transition: transform var(--ad-transition), width var(--ad-transition);
+  display: flex;
+  flex-direction: column;
+
+  // Mobile collapsed by default
+  transform: translateX(-100%);
+
+  &.is-open {
+    transform: translateX(0);
+  }
+
+  // Desktop: visible
+  @include respond(md) {
+    transform: translateX(0);
+  }
+}
+
+// Optional collapsed sidebar on desktop (icon-only)
+.admin-sidebar.is-collapsed {
+  @include respond(lg) {
+    width: 84px;
+
+    .admin-sidebar__label {
+      display: none;
+    }
+
+    .admin-sidebar__brand-text {
+      display: none;
+    }
+
+    .admin-sidebar__item {
+      justify-content: center;
+    }
+  }
+}
+
+.admin-sidebar__brand {
+  height: var(--ad-header-height);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--ad-color-border);
+
+  .admin-sidebar__logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--ad-color-primary);
+    box-shadow: var(--ad-shadow-sm);
+  }
+
+  .admin-sidebar__brand-text {
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    @include truncate(1);
+  }
+}
+
+.admin-sidebar__nav {
+  padding: 0.75rem 0.5rem;
+  overflow: auto;
+  flex: 1;
+}
+
+.admin-sidebar__section-title {
+  padding: 0.75rem 0.75rem 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ad-color-muted);
+}
+
+.admin-sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem;
+  margin: 0.25rem 0.25rem;
+  border-radius: 10px;
+  color: var(--ad-color-text);
+  transition: background var(--ad-transition), transform var(--ad-transition);
+
+  i, .admin-sidebar__icon {
+    width: 18px;
+    text-align: center;
+    opacity: 0.9;
+  }
+
+  &:hover {
+    background: rgba(0, 123, 255, 0.08);
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[aria-current="page"],
+  &.is-active {
+    background: rgba(0, 123, 255, 0.14);
+    border: 1px solid rgba(0, 123, 255, 0.25);
+  }
+
+  .admin-sidebar__label {
+    font-weight: 600;
+  }
+}
+
+.admin-sidebar__footer {
+  border-top: 1px solid var(--ad-color-border);
+  padding: 0.75rem 0.5rem;
+}
+
+// Backdrop for mobile sidebar
+.admin-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ad-transition);
+
+  &.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @include respond(md) {
+    display: none;
+  }
+}
+
+// Main area
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  // On desktop, account for fixed sidebar
+  @include respond(md) {
+    margin-left: var(--ad-sidebar-width);
+  }
+}
+
+// Top header
+.admin-header {
+  position: sticky;
+  top: 0;
+  height: var(--ad-header-height);
+  z-index: 30;
+  background: var(--ad-color-surface);
+  border-bottom: 1px solid var(--ad-color-border);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+
+.admin-header__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.admin-header__burger {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--ad-color-border);
+  background: transparent;
+  cursor: pointer;
+  transition: transform var(--ad-transition), box-shadow var(--ad-transition), border var(--ad-transition);
+
+  &:hover {
+    box-shadow: var(--ad-shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  @include respond(md) {
+    display: none;
+  }
+}
+
+.admin-header__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  @include truncate(1);
+}
+
+.admin-header__search {
+  flex: 1;
+  min-width: 0;
+  display: none;
+
+  @include respond(md) {
+    display: block;
+  }
+}
+
+.admin-container {
+  width: 100%;
+  max-width: 1280px;
+  padding: 1rem;
+  margin: 0 auto;
+
+  @include respond(md) {
+    padding: 1.25rem;
+  }
+
+  @include respond(lg) {
+    padding: 1.5rem;
+  }
+}

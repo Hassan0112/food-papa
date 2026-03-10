@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  street: MyString
+  city: MyString
+  phone: MyString
+  postal_code: MyString
+
+two:
+  user: two
+  street: MyString
+  city: MyString
+  phone: MyString
+  postal_code: MyString

@@ -1,0 +1,81 @@
+<%= turbo_stream_from "rider_available_orders" %>
+<div class="orders-page">
+
+  <!-- =========================
+       TOP BAR / USER CONTEXT
+       ========================= -->
+  <header class="orders-header">
+    <div class="orders-header__left">
+      <div class="orders-badge">📦</div>
+
+      <div class="orders-user">
+        <h1 class="orders-title">My Orders</h1>
+
+        <div class="orders-user__meta">
+          <div class="orders-user__name"><%= current_user.name.presence || "User" %></div>
+          <div class="orders-user__email"><%= current_user.email %></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="orders-header__actions">
+      <%= link_to "Back to Menu", root_path, class: "btn btn-secondary" %>
+    </div>
+  </header>
+
+  <!-- =========================
+       MAIN CONTENT
+       ========================= -->
+  <section class="orders-content">
+
+    <% if @orders.blank? %>
+      <!-- EMPTY STATE -->
+      <div class="orders-empty">
+        <div class="orders-empty__icon">🧾</div>
+        <h2 class="orders-empty__title">No orders yet</h2>
+        <p class="orders-empty__text">
+          Jab aap order place karo ge, woh yahan centralized view mein show hoga.
+        </p>
+
+        <div class="orders-empty__cta">
+          <%= link_to "Start Ordering", root_path, class: "btn btn-primary btn-pulse" %>
+        </div>
+      </div>
+    <% else %>
+      <!-- ORDERS GRID -->
+      <div class="orders-grid">
+        <% @orders.each do |order| %>
+          <article class="order-card">
+            <div class="order-card__top">
+              <div class="order-card__id">Order #<%= order.id %></div>
+
+              <div class="order-card__badges">
+                <span class="pill pill-status"><%= order.status %></span>
+                <span class="pill pill-payment"><%= order.payment_status %></span>
+              </div>
+            </div>
+
+            <div class="order-card__body">
+              <div class="order-metric">
+                <span class="order-metric__label">Total</span>
+                <span class="order-metric__value">$<%= sprintf('%.2f', order.total_amount.to_f) %></span>
+              </div>
+
+              <div class="order-metric">
+                <span class="order-metric__label">Placed</span>
+                <span class="order-metric__value">
+                  <%= order.created_at.strftime("%b %d, %Y • %I:%M %p") %>
+                </span>
+              </div>
+            </div>
+
+            <div class="order-card__footer">
+              <%= link_to "View Details", order_path(order), class: "btn btn-secondary btn-sm" %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    <% end %>
+
+  </section>
+</div>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Customer Portal</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= action_cable_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <%= yield :head if content_for?(:head) %>
+    <%= javascript_importmap_tags %>
+    <%= javascript_include_tag "menu", "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <%= render "shared/navbar" %>
+
+    <%# KPI: flash appears globally, but NOT on Devise pages %>
+
+    <% unless devise_controller? %>
+      <div class="flash-stack">
+        <%= render "shared/messages" %>
+      </div>
+    <% end %>
+    
+    <main><%= yield %></main>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<div class="admin-container dashboard">
+  <%# -------------------------------
+     # Page header + title sync
+     # ------------------------------- %>
+  <div data-page-title="Settings" hidden></div>
+
+  <div class="admin-page-head" style="margin-bottom: 1rem;">
+    <h1 class="admin-h1">Settings</h1>
+    <p class="admin-muted">Manage your restaurant account and security preferences</p>
+  </div>
+
+  <%# -------------------------------
+     # Account settings card (same "table-wrap" UI)
+     # ------------------------------- %>
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <strong>Account</strong>
+      <span class="admin-muted"><%= current_user.email %></span>
+    </div>
+
+    <table class="table" aria-label="Account settings table">
+      <tbody>
+        <tr>
+          <td style="width: 40%;">
+            <strong>Profile</strong>
+            <div class="admin-muted" style="margin-top:.25rem;">
+              Update your account details
+            </div>
+          </td>
+          <td style="text-align:right;">
+            <%= link_to "Edit Profile",
+                  edit_user_registration_path,
+                  class: "fd-action-btn",
+                  data: { turbo: false },
+                  aria: { label: "Edit your profile" } %>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Change Password</strong>
+            <div class="admin-muted" style="margin-top:.25rem;">
+              Update your password for better security
+            </div>
+          </td>
+          <td style="text-align:right;">
+            <%= link_to "Change Password",
+                  edit_user_registration_path,
+                  class: "fd-action-btn",
+                  data: { turbo: false },
+                  aria: { label: "Change your password" } %>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Restaurant</strong>
+            <div class="admin-muted" style="margin-top:.25rem;">
+              Current store: <%= current_restaurant.name %>
+            </div>
+          </td>
+          <td style="text-align:right;">
+            <%= link_to "Edit Restaurant Image",
+              edit_restaurants_profile_path,
+              class: "fd-action-btn",
+              data: { turbo: false } %>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Logout</strong>
+            <div class="admin-muted" style="margin-top:.25rem;">
+              End your current session
+            </div>
+          </td>
+          <td style="text-align:right;">
+            <%= button_to "Logout",
+                destroy_user_session_path,
+                method: :delete,
+                form: { data: { turbo: false } },
+                class: "admin-action__btn admin-action__btn--danger",
+                aria: { label: "Logout" } %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

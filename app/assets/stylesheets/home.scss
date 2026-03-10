@@ -1,0 +1,2108 @@
+html, body {
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.page-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* Variables */
+$primary: #f4c247;
+$dark: #111;
+$white: #fff;
+
+/* Global */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: $dark;
+  color: $white;
+}
+/* ============================================= */
+/* NAVBAR – Desktop-first + Responsive (Option C) */
+/* ============================================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 32px;
+
+  background: rgba(255,255,255,0.88);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 14px 40px rgba(0,0,0,0.10),
+    0 2px 8px rgba(0,0,0,0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  .brand-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;          /* space between icon and text */
+}
+
+  .brand-icon {
+  font-size: 30px;    /* tune as needed */
+  line-height: 1;
+}
+  .nav-toggle {
+  display: none;
+}
+
+  /* Brand logo/title */
+  .brand {
+    font-size: 28px;
+    font-weight: bold;
+    color: $primary;
+    font-family: cursive;
+  }
+  
+
+  /* ---------------------------- */
+  /* NAVIGATION LINKS (Desktop)   */
+  /* ---------------------------- */
+  .nav-links {
+    a {
+      margin: 0 20px;
+      color: black;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+
+      &:hover {
+        color: $primary;
+      }
+    }
+  }
+
+  /* -------------------------------------- */
+  /* RIGHT NAV AREA (icons + order button)  */
+  /* -------------------------------------- */
+  .right-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+
+  /* ---------------------------- */
+  /* ICON WRAPPER (Desktop view)  */
+  /* ---------------------------- */
+  .nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    a i,
+    .user-icon {
+      font-size: 20px;
+      color: #ffb400;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    a:hover i,
+    .user-menu:hover .user-icon {
+      color: red !important;
+    }
+  /* ---------------------------- */
+  /* ICON WRAPPER (USER)  */
+  /* ---------------------------- */
+  /* Wrapper is the hover zone */
+  
+    .user-dropdown-wrapper { position: relative; display: inline-flex; align-items: center; }
+
+  .user-icon-btn {
+    // background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    line-height: 1;
+    color: pink;
+  }
+
+  .user-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: rgb(17, 183, 239);
+    line-height: 1;
+  }
+
+  .user-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 220px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    padding: 12px;
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: 0.2s ease;
+  }
+
+  .user-dropdown-wrapper.is-open .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+    /* ##################################################3
+      Reset cart button to match other navbar icons
+      CART BUTTON STYLES 
+      REMOVE default button styling (grey box) */
+  .cart-icon-btn {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    color: #f4c247;
+    line-height: 1;
+    font-size: 20px;
+  }
+
+  .navbar .cart-icon-btn i {
+  font-size: 22px;
+  line-height: 1;
+}
+
+  /*#####################################
+   CART ICON STYLES
+   ######################################*/
+
+
+ /* ################################################ */
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .cart-total {
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+
+
+
+/* If you want rounded corners ONLY when not full-height, remove this.
+   Otherwise, keep it 0 for a proper side panel. */
+
+/* Item row */
+.mini-cart__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.mini-cart__item:hover {
+  background: rgba(0,0,0,.04);
+}
+
+/* Text meta */
+.mini-cart__meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.mini-cart__name {
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-cart__sub {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  opacity: .75;
+  margin-top: 2px;
+}
+
+/* Right side */
+.mini-cart__right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.mini-cart__line {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.mini-cart__remove {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0,0,0,.08);
+  cursor: pointer;
+}
+
+// /* Footer */
+// .mini-cart__footer {
+//   margin-top: 10px;
+//   padding-top: 10px;
+//   border-top: 1px solid rgba(0,0,0,.08);
+// }
+
+.mini-cart__total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+// .mini-cart__cta {
+//   display: block;
+//   text-align: center;
+//   padding: 10px 12px;
+//   border-radius: 12px;
+//   background: #f4c24d;
+//   color: #000;
+//   font-weight: 700;
+//   text-decoration: none;
+// }
+
+
+
+  // ##################################### MIni cart
+  
+  .checkout-btn {
+    display: block;
+    margin-top: 10px;
+    background: #f4c247;
+    text-align: center;
+    padding: 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #000;
+  }
+
+      /* =============================================== */
+      /* USER DROPDOWN (CSS-only hover-based interaction) */
+      /* =============================================== */
+      .user-menu {
+        position: relative;
+
+        /* Hover wrapper */
+        .user-dropdown-wrapper {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+
+          /* SHOW dropdown when wrapper hovered or keyboard focus inside */
+          &:hover .user-dropdown,
+          &:focus-within .user-dropdown {
+            display: flex;
+          }
+        }
+
+        /* User icon styling */
+        .user-icon {
+          font-size: 20px;
+          cursor: pointer;
+          // color: white;
+          transition: 0.3s;
+
+          &:hover {
+            color: #ffb400;
+          }
+        }
+
+        /* Dropdown panel */
+        .user-dropdown {
+          position: absolute;
+          top: 100%;          // ✅ gap remove
+          right: 0;
+          margin-top: 10px;   // ✅ controlled spacing
+          background: white;
+          border-radius: 8px;
+          padding: 10px 0;
+          width: 170px;
+          display: none;
+          flex-direction: column;
+          box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+          z-index: 999;
+
+          /* ✅ hover bridge: prevents dropdown closing while moving mouse */
+          &::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            left: 0;
+            right: 0;
+            height: 12px;
+          }
+
+          /* Email section */
+          .user-email {
+            padding: 10px 15px;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 1px solid #eee;
+          }
+        }
+      }
+
+
+        /* Dropdown link styling */
+        a {
+          padding: 10px 15px;
+          text-decoration: none;
+          color: #333;
+          font-size: 14px;
+          display: block;
+
+          &:hover {
+            background: #f5f5f5
+          }
+        }
+      }
+
+      /* Show dropdown on hover (desktop only) */
+      .user-dropdown-wrapper:hover .user-dropdown {
+        display: flex;
+      }
+    }
+
+    /* Order button */
+    .order-btn {
+      background: #fcbc3a;
+      padding: 10px 25px;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+
+      &:hover {
+        background: darken(#fcbc3a, 8%);
+      }
+    }
+
+
+
+/* Hero Section */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 80px;
+  background: #111;
+}
+
+/* LEFT CONTENT */
+.hero-left {
+  max-width: 550px;
+}
+
+.hero-left h1 {
+  font-size: 70px;
+  line-height: 1.1;
+  font-family: "Brush Script MT", cursive;
+  color: #fff;
+  margin-bottom: 30px;
+}
+
+.hero-left p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  color: #e0e0e0;
+}
+
+.btn {
+  background: #f4c247;
+  padding: 16px 40px;
+  border-radius: 40px;
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* RIGHT IMAGE SECTION */
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-right .hero-img {
+  width: 650px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+// #################################
+/* Slider Dots */ 
+
+.dots-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hero,
+.promo-section {
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Slider Dots */
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 40px 0 0;
+
+  .dot {
+    height: 12px;
+    width: 12px;
+    background: $white;
+    border-radius: 50%;
+
+    &.active {
+      background: $primary;
+    }
+  }
+}
+
+/*############### Promo Section #################*/
+.promo-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 80px 20px;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Promo Card */
+.promo-card {
+  background: #1f252f;
+  max-width: 600px;
+  width: 100%;
+  height: 260px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 20px 30px;
+  box-sizing: border-box;
+}
+
+/* Round Image */
+.promo-image {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 6px solid #f8b830;
+  overflow: hidden;
+  margin-right: 25px;
+  flex-shrink: 0;
+}
+
+.promo-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text Content */
+.promo-content h3 {
+  font-size: 26px;
+  font-family: "Brush Script MT", cursive;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.promo-content h2 {
+  font-size: 45px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.promo-content h2 span {
+  font-size: 20px;
+  font-family: serif;
+}
+
+/* Order Now Button */
+.promo-btn {
+  display: inline-flex;
+  align-items: center;
+  background: #f8b830;
+  color: #000;
+  padding: 12px 28px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 40px;
+  text-decoration: none;
+}
+
+.cart-icon {
+  margin-left: 10px;
+  font-size: 20px;
+}
+
+
+/*##########3 MENU SECTION ################*/
+/* Full background of the section */
+
+/* ===================================== */
+/* MENU CONTAINER (Centering Authority)  */
+/* - Ensures all menu controls + grid    */
+/*   share the same max-width + center   */
+/* - Stops layout drifting left on mobile*/
+/* ===================================== */
+.menu-container {
+  max-width: 1200px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+
+  /* Mobile-safe padding so content doesn't touch edges */
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+
+.menu-section {
+  background: #0e0e0e;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.menu-search {
+  text-align: center;
+  margin-bottom: 20px;
+
+  input {
+    width: 60%;
+    padding: 12px 18px;
+    border-radius: 24px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+  }
+}
+
+/* View More limiter */
+.menu-card.is-hidden-by-viewmore {
+  display: none !important;
+}
+
+/* Title */
+.menu-title {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 58px;
+  color: #fff;
+  margin-bottom: 40px;
+}
+
+/* Filter Tabs */
+.menu-filters {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin-bottom: 60px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: none;
+  color: #ccc;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px 22px;
+  border-radius: 30px;
+}
+
+.filter-btn.active {
+  background: #1f2630;
+  color: #fff;
+}
+
+.restaurant-filter-btn {
+  background: transparent;
+  border: none;
+  color: #ccc;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px 22px;
+  border-radius: 30px;
+}
+
+.restaurant-filter-btn.active {
+  background: #1f2630;
+  color: #fff;
+}
+
+/* ====================== */
+/* PERFECT MENU CARD */
+/* ====================== */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* ALWAYS 3 per row */
+  gap: 40px; /* spacing between cards */
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* CARD CONTAINER */
+.menu-card {
+  width: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 8px 18px rgba(0,0,0,0.4);
+}
+
+/* TOP WHITE PART */
+.menu-img {
+  background: #ffffff;
+  padding: 25px;
+  height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  /* identical look */
+  border-radius: 10px;
+}
+
+/* DARK BOTTOM PART */
+.menu-content {
+  background: #1f2630;
+  padding: 25px;
+  text-align: left;
+  color: #fff;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+/* TITLE */
+.menu-content h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+/* DESCRIPTION */
+.menu-content p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  color: #ccc;
+}
+
+
+.price {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* =========================================
+   MENU CARD – RESTURANT NAME DESIGN
+   ========================================= */
+.menu-restaurant{
+  margin: 0;
+  font-size: 22px;      /* your current title scale */
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-card{
+  text-decoration: none !important; /* removes underline */
+  color: inherit;                   /* removes blue link color */
+}
+
+.menu-card:hover,
+.menu-card:focus,
+.menu-card:active,
+.menu-card:visited{
+  text-decoration: none !important;
+  color: inherit;
+}
+
+.menu-item-name{
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* =========================================
+   MENU CARD – RESTURANT NAME DESIGN
+   ========================================= */
+
+/* =========================================
+   MENU CARD – QUANTITY CONTROLS
+   Align like popup: [ − 1 + ]
+   ========================================= */
+
+.menu-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-bottom span {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Push quantity group to the right */
+.menu-qty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto; /* 🔑 key alignment fix */
+}
+
+/* Reuse popup-style buttons */
+.menu-qty .qty-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f8b830;
+  border: none;
+  font-size: 18px;
+  font-weight: 800;
+  color: #000;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.menu-qty .qty-btn:hover {
+  transform: scale(1.08);
+}
+
+/* Quantity number */
+.menu-qty .qty-count {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  min-width: 20px;
+  text-align: center;
+}
+
+
+
+
+// ############################################
+/* ADD TO CART (-) BUTTON                 */
+
+.menu-minus {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f8b830;
+  border: none;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.menu-minus.is-hidden {
+  display: none;
+}
+
+
+
+/* ===================================== */
+/* ADD TO CART (+) BUTTON                 */
+/* Primary quick-action control           */
+/* ===================================== */
+
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  margin-left: auto;   /* 🔑 THIS is the fix */
+
+
+  background-color: #f4c247; /* brand yellow */
+  color: #000;
+
+  border: none;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.2s ease;
+}
+
+/* Hover feedback */
+.qty-btn:hover {
+  background-color: #ffd666;
+  transform: translateY(-1px);
+}
+
+/* Click feedback */
+.qty-btn:active {
+  transform: scale(0.95);
+}
+
+/* ===================================== */
+/* CART ITEM COUNT BADGE                  */
+/* Shows quantity after first add         */
+/* ===================================== */
+
+.qty-count {
+  min-width: 28px;
+  height: 28px;
+  margin-left: 8px;
+
+  background-color: #1f2630;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-count.is-hidden {
+  display: none;
+}
+
+
+
+/* ===================================== */
+/* BUY NOW BUTTON                         */
+/* Secondary navigation CTA               */
+/* ===================================== */
+
+.buy-now-btn {
+  margin-left: 14px;  /* visual breathing room */
+
+  padding: 8px 14px;
+  border-radius: 20px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #f4c247;
+  text-decoration: none;
+
+  border: 1px solid rgba(244, 194, 71, 0.5);
+  background: transparent;
+
+  transition: all 0.2s ease;
+}
+
+/* Hover state */
+.buy-now-btn:hover {
+  background-color: rgba(244, 194, 71, 0.15);
+  text-decoration: underline;
+}
+
+/* YELLOW CART BUTTON */
+.cart-btn {
+  width: 45px;
+  height: 45px;
+  background: #f8b830;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 45px;
+  text-align: center;
+  cursor: pointer;
+  color: #000;
+}
+  
+/* VIEW MORE BUTTON */
+.view-more-container {
+  margin-top: 50px;
+}
+
+.view-more-btn {
+  background: #f8b830;
+  padding: 14px 50px;
+  border-radius: 30px;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  color: #000;
+}
+
+
+/*################ ABOUT SECTION ##################*/
+.about-section {
+  background: #21272E;
+  padding: 50px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.about-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  padding: 0 40px;
+}
+
+/* LEFT IMAGE */
+.about-image img {
+  width: 460px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* RIGHT CONTENT */
+.about-content {
+  max-width: 480px;
+  color: #fff;
+}
+
+.about-content h2 {
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-family: "Dancing Script", cursive;
+}
+
+.about-content p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  color: #dcdcdc;
+}
+
+/* BUTTON */
+.about-btn {
+  background: #f6b21a;
+  padding: 12px 32px;
+  border-radius: 30px;
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.about-btn:hover {
+  background: #ffbe2f;
+}
+
+
+/* #############BOOK SECTION #################*/
+.book-section {
+  background: #ffffff;
+  padding: 80px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.book-container {
+  width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 50px;
+  align-items: stretch;
+}
+
+/* FORM SECTION */
+.book-form {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+  padding: 40px 45px;
+}
+
+.book-form h2 {
+  font-size: 46px;
+  font-family: "Brush Script MT", cursive;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 30px;
+}
+
+.book-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.book-form input,
+.book-form select {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #555;
+  background: #fff;
+  appearance: none;
+}
+
+.book-form select {
+  cursor: pointer;
+}
+
+.book-form input[type="date"] {
+  color: #7a7a7a;
+}
+
+.book-btn {
+  margin-top: 10px;
+  padding: 16px 0;
+  background: #f4c247;
+  border-radius: 40px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #000;
+  transition: background 0.3s ease;
+}
+
+.book-btn:hover {
+  background: #ffdb64;
+}
+
+/* MAP SECTION */
+.book-map {
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+}
+
+.book-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: none;
+  display: block;
+}
+
+
+
+/* TESTIMONIAL SECTION */
+.testimonial-section {
+  background: #ffffff;
+  text-align: center;
+  padding: 15px 0;
+}
+
+.testimonial-title {
+  font-family: "Dancing Script", cursive;
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #000;
+  font-weight: 600;
+}
+
+/* Testimonials cards centered */
+.testimonial-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.testimonial-card {
+  width: 340px;
+  background: #1c1e22;
+  color: white;
+  padding: 25px;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.testimonial-card p {
+  color: #d7d7d7;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.testimonial-card h4 {
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.testimonial-card span {
+  font-size: 12px;
+  color: #ccc;
+}
+
+/* Avatars section */
+.testimonial-avatars {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin-bottom: 20px;
+}
+
+.testimonial-avatars img {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+// ############### FOOTER SECTION
+
+.footer {
+    background: #262c35;
+    padding: 60px 0 30px;
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 0 30px;
+}
+
+.footer-box {
+    width: 33%;
+    font-size: 16px;
+}
+
+.footer-box h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.footer-box p {
+    margin: 8px 0;
+}
+
+.footer-box i {
+    margin-right: 8px;
+}
+
+.center-box {
+    padding: 0 30px;
+}
+
+.footer-social a {
+    margin: 0 8px;
+    color: white;
+    font-size: 20px;
+    padding: 10px;
+}
+
+.footer-social a:hover {
+    color: #ffcc00;
+}
+
+.footer-bottom {
+    margin-top: 40px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   CART POPUP OVERLAY
+   Dark backdrop to focus user attention
+================================================== */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.popup-overlay.hidden {
+  display: none;
+}
+
+/* ==================================================
+   POPUP CARD
+================================================== */
+
+.popup-card.large {
+  width: 520px;
+  background: linear-gradient(180deg, #1f2630, #1b222c);
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.65);
+  animation: popupScale 0.25s ease-out;
+}
+
+@keyframes popupScale {
+  from { transform: scale(0.92); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ==================================================
+   HEADER / BADGE
+================================================== */
+
+.popup-header {
+  padding: 18px 24px 6px;
+}
+
+.popup-badge {
+  background: linear-gradient(135deg, #f8b830, #ffcc55);
+  color: #000;
+  font-weight: 800;
+  font-size: 16px;
+  padding: 10px 26px;
+  border-radius: 999px;
+}
+
+/* ==================================================
+   CLOSE BUTTON
+================================================== */
+
+.popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.popup-close:hover {
+  background: rgba(0,0,0,.8);
+}
+
+/* ==================================================
+   IMAGE
+================================================== */
+
+.popup-image {
+  background: #fff;
+  padding: 22px;
+}
+
+.popup-image img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* ==================================================
+   CONTENT
+================================================== */
+
+.popup-content {
+  padding: 26px 30px 30px;
+}
+
+.popup-content h3 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: #fff;
+}
+
+/* ==================================================
+   PRICE ROW
+================================================== */
+
+.popup-price-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 26px;
+  color: #cfcfcf;
+}
+
+.popup-price-row .total-price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* ==================================================
+   ACTIONS
+================================================== */
+
+.popup-actions-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+/* Quantity controls */
+.popup-qty {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.popup-qty button {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #f8b830;
+  border: none;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#popupQty {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  min-width: 28px;
+  text-align: center;
+}
+
+/* Continue shopping */
+.popup-continue-btn {
+  background: transparent;
+  border: none;
+  color: #cfcfcf;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.popup-continue-btn:hover {
+  color: #fff;
+}
+
+/* ==================================================
+   CHECKOUT BUTTON
+================================================== */
+
+.popup-actions-bottom {
+  margin-top: 10px;
+}
+
+.popup-checkout-btn {
+  display: block;
+  width: 100%;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1f6fff, #2b8cff);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 54px;
+  text-decoration: none;
+}
+
+
+
+
+/* ====================================================== */
+/* RESPONSIVE LAYER – NAVBAR + HERO CONTEXT STABILIZATION */
+/* Hybrid Strategy: Preserve desktop, optimize gradually */
+/* ====================================================== */
+
+/* ====================================================== */
+/* TABLET (≤992px) – Layout reflow (hero + promo)         */
+/* ====================================================== */
+@media (max-width: 992px) {
+
+  /* ---------- NAVBAR COMPACTION ---------- */
+  .navbar {
+    padding: 16px 24px;
+
+    .nav-links a {
+      margin: 0 12px;
+      font-size: 14px;
+    }
+
+    .order-btn {
+      padding: 8px 18px;
+      font-size: 14px;
+    }
+  }
+
+  /* ---------- HERO STACK ---------- */
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-left {
+    max-width: 100%;
+  }
+
+  .hero-right {
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  .hero-right .hero-img {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  /* ---------- PROMO STACK ---------- */
+  .promo-section {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+
+  .promo-card {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+/* ====================================================== */
+/* MOBILE (≤768px) – Full responsive stabilization        */
+/* ====================================================== */
+@media (max-width: 768px) {
+
+  /* ---------- GLOBAL SAFETY ---------- */
+  body {
+    overflow-x: hidden; /* prevent phantom horizontal scroll */
+  }
+
+  .page-container {
+    width: 100%;
+  }
+
+  /* ---------- NAVBAR (MOBILE) ---------- */
+ .navbar {
+    position: relative;          /* 🔑 anchor for absolute menu */
+    padding: 12px 16px;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  /* Brand */
+  .navbar .brand {
+    margin-right: 12px;
+  }
+
+  /* Hamburger */
+  .navbar .nav-toggle {
+    display: block;
+    background: transparent;
+    border: none;
+    color: black;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  /* Icons + Order button (STABLE) */
+  .navbar .right-nav {
+    display: flex;
+    margin-left: auto;           /* lock to right */
+    gap: 16px;
+  }
+
+  /* ============================= */
+  /* HAMBURGER MENU (OVERLAY)      */
+  /* ============================= */
+  .navbar .nav-links {
+    display: none;
+    position: absolute;          /* 🔑 remove from flex flow */
+    top: 100%;                   /* below navbar */
+    left: 0;
+    width: 100%;
+    background: #111;
+    flex-direction: column;
+    padding: 16px;
+    z-index: 1000;
+  }
+
+  /* Show only nav links on open */
+  .navbar.open .nav-links {
+    display: flex;
+  }
+
+  /* ---------- PROMO SECTION ---------- */
+  .promo-section {
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .promo-card {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* ====================================================== */
+  /* ---------- MENU SECTION (MOBILE) ---------- */
+  /* ====================================================== */
+/* ---------- MENU GRID ---------- */
+  .menu-grid {
+    grid-template-columns: 1fr;   /* single column stack */
+    gap: 28px;
+    justify-items: center;        /* hard center cards */
+  }
+
+  .menu-card {
+    width: 100%;
+    max-width: 340px;             /* optimized for 390–430px screens */
+    box-sizing: border-box;
+  }
+
+  /* ---------- SEARCH INPUT ---------- */
+  .menu-search {
+    display: flex;
+    justify-content: center;
+  }
+
+  .menu-search input {
+    width: 100%;
+    max-width: 340px;             /* 🔑 critical for iPhone XR */
+    box-sizing: border-box;
+  }
+
+  /* ====================================================== */
+/* ABOUT SECTION – MOBILE RESPONSIVE REFLOW               */
+/* ====================================================== */
+
+
+.about-container {
+    flex-direction: column;
+    gap: 40px;
+    padding: 0 16px;          /* mobile-safe horizontal padding */
+    text-align: center;
+  }
+
+  /* Image scaling + centering */
+  .about-image {
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-image img {
+    width: 100%;
+    max-width: 320px;         /* prevents oversized image */
+    height: auto;
+  }
+
+  /* Content alignment */
+  .about-content {
+    max-width: 100%;
+    align-items: center;
+  }
+
+  .about-content h2 {
+    font-size: 32px;          /* scale down heading */
+    margin-bottom: 16px;
+  }
+
+  .about-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  /* Button centering */
+  .about-btn {
+    display: inline-block;
+    margin: 0 auto;
+  }
+
+  /* ====================================================== */
+/* BOOK A TABLE – MOBILE RESPONSIVE REFLOW                */
+/* ====================================================== */
+
+
+  /* SECTION SPACING */
+  .book-section {
+    padding: 60px 0;
+    width: 100%;
+    overflow-x: hidden; /* prevent right-side bleed */
+  }
+
+  /* STACK FORM + MAP */
+  .book-container {
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    overflow-x: hidden;
+  }
+
+  /* ================= FORM ================= */
+  .book-form {
+    width: 100%;
+    max-width: 100%;
+    padding: 32px 24px;
+    box-sizing: border-box;
+  }
+
+  .book-form h2 {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .book-form-fields {
+    gap: 14px;
+  }
+
+  /* ================= MAP (CRITICAL FIX) ================= */
+  .book-map {
+    width: 100%;
+    max-width: 100%;
+    height: 280px;          /* controlled mobile height */
+    overflow: hidden;       /* 🔑 stops Google Maps overflow */
+    border-radius: 12px;
+  }
+
+  .book-map iframe {
+    width: 100% !important; /* 🔑 override Google inline width */
+    max-width: 100% !important;
+    height: 280px;
+    min-height: 280px;
+    border: 0;
+    display: block;
+  }
+
+  /* ================= BUTTON ================= */
+  .book-btn {
+    font-size: 16px;
+    width: 100%;
+  }
+
+   /* Ensure the form card itself is clean */
+  .book-form {
+    box-sizing: border-box;
+  }
+
+  /* 🔑 Critical: normalize all form controls */
+  .book-form input,
+  .book-form select,
+  .book-form button {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: block;
+  }
+
+  /* Extra safety for inputs/selects */
+  .book-form input,
+  .book-form select {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Button visual alignment */
+  .book-btn {
+    margin-top: 8px;
+  }
+
+
+  /* ====================================================== */
+/* TESTIMONIAL SECTION – MOBILE RESPONSIVE STACK          */
+/* ====================================================== */
+
+ .testimonial-section {
+    padding: 50px 16px;
+  }
+
+  .testimonial-title {
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
+
+  /* Stack testimonial cards */
+  .testimonial-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+  }
+
+  .testimonial-card p {
+    font-size: 14px;
+  }
+
+  /* Avatars */
+  .testimonial-avatars {
+    gap: 32px;
+    margin-top: 30px;
+  }
+
+  .testimonial-avatars img {
+    width: 90px;
+    height: 90px;
+  }
+
+  /* ====================================================== */
+/* FOOTER – MOBILE RESPONSIVE STACK                       */
+/* ====================================================== */
+
+.footer {
+    padding: 50px 0 24px;
+    text-align: center;
+  }
+
+  /* Stack footer boxes vertically */
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 0 16px;
+  }
+
+  /* Footer boxes full width */
+  .footer-box {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  /* Center-box spacing normalization */
+  .center-box {
+    padding: 0;
+  }
+
+  /* Headings */
+  .footer-box h3 {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  /* Text readability */
+  .footer-box p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Social icons – mobile-friendly */
+  .footer-social {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .footer-social a {
+    font-size: 22px;
+  }
+
+  /* Footer bottom text */
+  .footer-bottom {
+    margin-top: 32px;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 0 16px;
+  }
+
+}
+
+/* ====================================================== */
+/* GLOBAL TABLET LAYOUT GOVERNANCE (769px–1024px)         */
+/* ====================================================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  /* ==================================================== */
+  /* GLOBAL CONTAINMENT                                   */
+  /* ==================================================== */
+  .page-container,
+  .menu-container,
+  .about-container,
+  .book-container,
+  .footer-container {
+    max-width: 900px;          /* 🔑 tablet cap */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* ==================================================== */
+  /* NAVBAR                                               */
+  /* ==================================================== */
+  .navbar {
+    padding: 16px 24px;
+  }
+
+  .nav-links a {
+    margin: 0 14px;
+    font-size: 15px;
+  }
+
+  /* ==================================================== */
+  /* HERO SECTION                                         */
+  /* ==================================================== */
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+    padding: 60px 24px;
+  }
+
+  .hero-left {
+    max-width: 100%;
+  }
+
+  .hero-left h1 {
+    font-size: 56px;
+  }
+
+  .hero-right {
+    justify-content: center;
+  }
+
+  .hero-right .hero-img {
+    max-width: 520px;
+    width: 100%;
+  }
+
+  /* ==================================================== */
+  /* PROMO SECTION                                        */
+  /* ==================================================== */
+  .promo-section {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .promo-card {
+    max-width: 400px;
+    width: 100%;
+  }
+
+  /* ==================================================== */
+  /* MENU SECTION                                         */
+  /* ==================================================== */
+  .menu-title {
+    font-size: 48px;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+
+  .menu-search {
+    display: flex;
+    justify-content: center;
+  }
+
+  .menu-search input {
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .menu-filters {
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 48px;
+  }
+
+  .restaurant-filter-btn {
+    font-size: 15px;
+    padding: 8px 20px;
+  }
+
+  .filter-btn {
+    font-size: 15px;
+    padding: 8px 20px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr); /* 🔑 tablet = 2 columns */
+    gap: 32px;
+    justify-items: center;
+  }
+
+  .menu-card {
+    max-width: 360px;
+    width: 100%;
+  }
+
+  /* ==================================================== */
+  /* ABOUT SECTION                                        */
+  /* ==================================================== */
+  .about-container {
+    gap: 48px;
+  }
+
+  .about-image img {
+    max-width: 380px;
+    width: 100%;
+  }
+
+  .about-content h2 {
+    font-size: 34px;
+  }
+
+  /* ==================================================== */
+  /* BOOK A TABLE                                         */
+  /* ==================================================== */
+  .book-container {
+    gap: 32px;
+  }
+
+  .book-form {
+    padding: 32px;
+  }
+
+  .book-map {
+    height: 360px;
+  }
+
+  .book-map iframe {
+    height: 360px;
+  }
+
+  /* ==================================================== */
+  /* TESTIMONIALS                                         */
+  /* ==================================================== */
+  .testimonial-container {
+    gap: 32px;
+  }
+
+  .testimonial-card {
+    max-width: 380px;
+  }
+
+  /* ==================================================== */
+  /* FOOTER                                               */
+  /* ==================================================== */
+  .footer-container {
+    gap: 32px;
+  }
+
+  .footer-box {
+    width: 33%;
+    text-align: center;
+  }
+}
+
+/* ====================================================== */
+/* DESKTOP RECOVERY (≥1025px) – REASSERT FULL LAYOUT      */
+/* ====================================================== */
+@media (min-width: 1025px) {
+
+  /* ---------- MENU CONTAINER ---------- */
+  .menu-container {
+    max-width: 1200px;       /* 🔑 reclaim desktop width */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* ---------- MENU GRID ---------- */
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr); /* 🔑 restore 3 columns */
+    gap: 40px;
+    justify-items: stretch;
+  }
+
+  .menu-card {
+    max-width: none;         /* 🔑 remove tablet constraint */
+    width: 100%;
+  }
+
+  /* ---------- SEARCH ---------- */
+  .menu-search input {
+    max-width: 600px;        /* desktop proportion */
+  }
+}
+
+

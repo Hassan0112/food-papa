@@ -1,0 +1,55 @@
+/* ============================================
+   HERO SLIDER (no peek / clean swipe)
+   ============================================ */
+
+.hero-slider{
+  position: relative;
+  overflow: hidden;          /* IMPORTANT: clip previous/next slide */
+  width: 100%;
+}
+
+/* Track = slides row */
+.hero-track{
+  display: flex;
+  width: 100%;
+  gap: 0;                    /* IMPORTANT: no spacing between slides */
+  margin: 0;
+  padding: 0;
+  transform: translateX(0);
+  transition: transform 320ms ease;
+  will-change: transform;
+}
+
+/* Each slide must be exactly viewport width */
+.hero-slide{
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  box-sizing: border-box;    /* IMPORTANT: padding won't increase width */
+}
+
+/* If you have padding inside slide, it stays inside */
+.hero-slide *{
+  box-sizing: border-box;
+}
+
+/* dots */
+.dots{
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255,255,255,.75);
+  cursor: pointer;
+  padding: 0;
+}
+
+.dot.is-active{
+  background: #f4c24d;
+}

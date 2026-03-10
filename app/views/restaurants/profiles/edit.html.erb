@@ -1,0 +1,49 @@
+<div class="admin-container dashboard">
+  <div data-page-title="Restaurant Profile" hidden></div>
+
+  <div class="admin-page-head" style="margin-bottom: 1rem;">
+    <h1 class="admin-h1">Restaurant Profile</h1>
+    <p class="admin-muted">Update your restaurant branding and storefront assets</p>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <strong>Restaurant Image</strong>
+      <span class="admin-muted"><%= @restaurant&.name %></span>
+    </div>
+
+    <div style="padding: 1rem;">
+      <div style="margin-bottom: 1rem;">
+        <% if @restaurant&.image&.attached? %>
+          <%= image_tag @restaurant.image, alt: @restaurant.name, style: "max-width: 380px; border-radius: 12px;" %>
+        <% else %>
+          <%= image_tag "default_food.avif", alt: (@restaurant&.name || "Restaurant"), style: "max-width: 380px; border-radius: 12px;" %>
+        <% end %>
+      </div>
+
+      <%= form_with url: restaurants_profile_path,
+        method: :patch,
+        html: { multipart: true },
+        data: { turbo: false } do %>
+
+        <div style="margin-bottom: 1rem;">
+          <%= label_tag "restaurant_image", "Upload new image", class: "admin-muted" %><br>
+          <%= file_field_tag "restaurant[image]", id: "restaurant_image", accept: "image/*" %>
+
+          <div class="admin-muted" style="margin-top:.35rem;">
+            Recommended: JPG/PNG/WebP. Use a wide image for best results.
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <%= label_tag "restaurant_food_type", "Food Category", class: "admin-muted" %><br>
+            <%= text_field_tag "restaurant[food_type]", @restaurant.food_type, id: "restaurant_food_type" %>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:.5rem; align-items:center;">
+          <%= submit_tag "Save", class: "fd-action-btn" %>
+          <%= link_to "Back to Settings", restaurants_settings_path, class: "fd-action-btn", data: { turbo: false } %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

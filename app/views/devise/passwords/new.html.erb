@@ -1,0 +1,46 @@
+<div class="login-container">
+
+  <% if flash[:alert].present? %>
+    <div class="flash-inline flash-inline--alert">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <% if flash[:notice].present? %>
+    <div class="flash-inline flash-inline--notice">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <h2>Forgot your password?</h2>
+  <p class="helper-text">
+    Apna email enter karein, hum aapko reset instructions bhej denge.
+  </p>
+
+  <%= form_for(resource, as: resource_name,
+      url: password_path(resource_name),
+      html: { method: :post }) do |f| %>
+
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div class="input-group">
+      <%= f.label :email %>
+      <%= f.email_field :email,
+          autofocus: true,
+          autocomplete: "email",
+          class: "input-field" %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Send reset password instructions", class: "login-btn" %>
+    </div>
+
+  <% end %>
+
+  <div class="auth-links">
+    <%= link_to "Back to Login", new_user_session_path %>
+    <span style="margin: 0 8px;">|</span>
+    <%= link_to "Sign up", new_user_registration_path %>
+  </div>
+
+</div>

@@ -1,0 +1,75 @@
+<div class="fd-user-details-wrapper">
+
+  <!-- Header -->
+  <div class="fd-user-header">
+    <h1>User Details</h1>
+    <p class="fd-user-subtitle">Profile & order history for this user</p>
+  </div>
+
+  <!-- User Info Card -->
+  <div class="fd-user-card">
+    <h2 class="fd-section-title">Profile Information</h2>
+
+    <div class="fd-user-info-grid">
+      <div class="fd-info-block">
+        <span class="label">Email</span>
+        <span class="value"><%= @user.email %></span>
+      </div>
+
+      <div class="fd-info-block">
+        <span class="label">Role</span>
+        <span class="value">
+          <span class="fd-role-badge fd-role-<%= @user.role %>">
+            <%= @user.role.capitalize %>
+          </span>
+        </span>
+      </div>
+
+      <div class="fd-info-block">
+        <span class="label">Joined</span>
+        <span class="value"><%= @user.created_at.strftime("%B %d, %Y") %></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order History -->
+  <div class="fd-user-card">
+    <h2 class="fd-section-title">Order History</h2>
+
+    <% if @orders.any? %>
+      <table class="fd-orders-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Placed At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @orders.each do |order| %>
+            <tr>
+              <td>#<%= order.id %></td>
+              <td>
+                <span class="fd-status-badge fd-status-<%= order.status %>">
+                  <%= order.status.humanize %>
+                </span>
+              </td>
+              <td>$<%= order.total_amount %></td>
+              <td><%= order.created_at.strftime("%d %b %Y %I:%M %p") %></td>
+              <td>
+                <%= link_to "View Order", admin_order_path(order), class: "fd-btn fd-btn-sm" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+    <% else %>
+      <p class="fd-empty-msg">No orders found for this user.</p>
+    <% end %>
+
+  </div>
+</div>

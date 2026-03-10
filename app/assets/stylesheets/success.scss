@@ -1,0 +1,115 @@
+.success-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.success-card {
+  background: #fff;
+  padding: 40px;
+  width: 600px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: #4CAF50;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.success-card h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.success-msg {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.order-summary-box {
+  background: #f8f8f8;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 16px;
+}
+
+.status {
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: white;
+}
+
+.status.pending { background: #ff9800; }
+.status.in-progress { background: #2196F3; }
+.status.completed { background: #4CAF50; }
+.status.cancelled { background: #f44336; }
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+}
+
+.items-table th,
+.items-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.items-table th {
+  background: #fafafa;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn.primary {
+  background: #ffb200;
+  color: white;
+}
+
+.btn.primary:hover {
+  background: #e69e00;
+}
+
+.btn.secondary {
+  background: #333;
+  color: white;
+}
+
+.btn.secondary:hover {
+  background: black;
+}

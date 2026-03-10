@@ -1,0 +1,288 @@
+
+
+
+    <!-- MAIN PAGE CONTENT -->
+    <div class="page-container">
+        <!-- ============================================
+            HERO SLIDER (2 SLIDES)
+            ============================================ -->
+        <section class="hero-slider" id="home">
+
+            <!-- Track (slides container) -->
+            <div class="hero-track">
+
+                <!-- SLIDE 1 -->
+                <section class="hero hero-slide is-active">
+                <div class="hero-left">
+                    <h1>Fast Food<br>Restaurant</h1>
+
+                    <p>
+                    Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad
+                    mollitia laborum quam quisquam esse error unde. Tempora ex doloremque,
+                    labore, sunt repellat dolore, iste magni quos nihil ducimus libero ipsam.
+                    </p>
+
+                    <a href="#menu" class="btn">Order Now</a>
+                </div>
+
+                <div class="hero-right">
+                    <%= image_tag "2148784444.jpg", class: "hero-img", alt: "Burger" %>
+                </div>
+                </section>
+
+                <!-- SLIDE 2 -->
+                <section class="hero hero-slide">
+                    <div class="hero-left">
+                        <h1>Fresh Deals<br>Everyday</h1>
+                        <p>
+                            Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad
+                            mollitia laborum quam quisquam esse error unde. Tempora ex doloremque,
+                            labore, sunt repellat dolore, iste magni quos nihil ducimus libero ipsam.
+                        </p>
+                        <a href="#menu" class="btn">Explore Menu</a>
+                    </div>
+
+                    <div class="hero-right">
+                        <%= image_tag "berger1.jpg", class: "hero-img", alt: "Food" %>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Slider Dots (2 dots) -->
+            <div class="dots-wrapper">
+                <div class="dots" id="heroDots">
+                <button type="button" class="dot is-active" data-index="0" aria-label="Slide 1"></button>
+                <button type="button" class="dot" data-index="1" aria-label="Slide 2"></button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Promo Section -->
+        <section class="promo-section">
+
+            <!-- Promo 1 -->
+            <div class="promo-card">
+                <div class="promo-image">
+                    <%= image_tag "buger-promo.jpg", alt: "Burger" %>
+                </div>
+
+                <div class="promo-content">
+                    <h3>Tasty Thursdays</h3>
+                    <h2>20% <span>Off</span></h2>
+                </div>
+            </div>
+
+            <!-- Promo 2 -->
+            <div class="promo-card">
+                <div class="promo-image">
+                    <%= image_tag "pizza-promo.jpg", alt: "Pizza" %>
+                </div>
+
+                <div class="promo-content">
+                    <h3>Pizza Days</h3>
+                    <h2>15% <span>Off</span></h2>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+
+
+    <!-- Menu Section -->
+
+    <section class="menu-section" id="restaurants" data-restaurants-root data-initial-cards="6">
+        <div class="menu-container">
+
+            <h2 class="menu-title">Famous Food</h2>
+
+            <!-- SEARCH BAR (Place it here) -->
+            <div class="menu-search">
+                <input type="text" class="restaurant-search-input" placeholder="Search restaurants...">
+            </div>
+
+            <!-- FILTERS -->
+            <div class="menu-filters">
+                <button class="restaurant-filter-btn active" data-category="all">All</button>
+                <button class="restaurant-filter-btn" data-category="burger">Burger</button>
+                <button class="restaurant-filter-btn" data-category="pizza">Pizza</button>
+                <button class="restaurant-filter-btn" data-category="pasta">Pasta</button>
+                <button class="restaurant-filter-btn" data-category="fast-food">Fast Food</button>
+            </div>
+
+            <!-- CARD GRID -->
+                <div class="menu-grid">
+                    <% @restaurants.each do |r| %>
+                      <%= link_to public_restaurant_path(r),
+                        class: "menu-card",
+                        data: { category: (r.food_type.to_s.parameterize.presence || "all") } do %>
+
+                        <div class="menu-img">
+                            <% if r.image.attached? %>
+                                <%= image_tag r.image.variant(resize_to_fill: [800, 500]), alt: r.name, loading: "lazy" %>
+                            <% else %>
+                                <%= image_tag "default_food.avif", alt: r.name, loading: "lazy" %>
+                            <% end %>
+                        </div>
+
+                        <div class="menu-content">
+                            <h3 class="menu-restaurant"><%= r.name %></h3>
+
+                            <%# “food type” (Foodpanda style) - cuisine column recommended %>
+                            <p class="menu-item-name"><%= r.food_type.presence || "Food" %></p>
+                        </div>
+
+                        <% end %>
+                    <% end %>
+                </div>
+
+
+            <!-- VIEW MORE -->
+            <div class="view-more-container">
+                <button id="viewMoreBtn" class="view-more-btn">View More</button>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+
+            <!-- LEFT IMAGE -->
+            <div class="about-image">
+                <%= image_tag "burger-floating.jpg", alt: "Floating Burger" %>
+            </div>
+
+            <!-- RIGHT CONTENT -->
+            <div class="about-content">
+            <h2>We Are Feane</h2>
+
+            <p>
+                There are many variations of passages of Lorem Ipsum available,
+                but the majority have suffered alteration in some form,
+                by injected humour, or randomised words which don't look even
+                slightly believable. If you are going to use a passage of Lorem Ipsum,
+                you need to be sure there isn't anything embarrassing hidden in
+                the middle of text. All
+            </p>
+
+            <a href="#" class="about-btn">Read More</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BOOK A TABLE SECTION -->
+    <section class="book-section" id="book-table">
+        <div class="book-container">
+        <!-- LEFT FORM -->
+        <div class="book-form">
+            <h2>Book A Table</h2>
+            <form class="book-form-fields">
+            <input type="text" placeholder="Your Name" />
+            <input type="tel" placeholder="Phone Number" />
+            <input type="email" placeholder="Your Email" />
+            <select>
+                <option selected disabled>How many persons?</option>
+                <option>1 person</option>
+                <option>2 persons</option>
+                <option>3 persons</option>
+                <option>4 persons</option>
+                <option>5+ persons</option>
+            </select>
+            <input type="date" placeholder="mm/dd/yyyy" />
+            <button type="submit" class="book-btn">BOOK NOW</button>
+            </form>
+        </div>
+
+        <!-- RIGHT GOOGLE MAP -->
+        <div class="book-map">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.95373631531582!3d-37.81627974202157!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d43f3dfdfdf%3A0x4e1dfb5a99!2sRestaurant!5e0!3m2!1sen!2s!4v1700000000000"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+        </div>
+    </section>
+
+
+    <!-- TESTIMONIAL SECTION -->
+    <section class="testimonial-section">
+
+        <h2 class="testimonial-title">What Says Our Customers</h2>
+
+        <div class="testimonial-container">
+
+            <!-- CARD 1 -->
+            <div class="testimonial-card">
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.
+                </p>
+                <h4>Mike Hamill</h4>
+                <span>magna aliqua</span>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="testimonial-card">
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.
+                </p>
+                <h4>Moana Michail</h4>
+                <span>magna aliqua</span>
+            </div>
+
+        </div>
+
+        <!-- AVATARS -->
+        <div class="testimonial-avatars">
+            <%= image_tag "avatar-male.jpg" %>
+            <%= image_tag "avatar-female.jpg" %>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- CONTACT -->
+            <div class="footer-box">
+                <h3>Contact Us</h3>
+                <p><i class="fa fa-map-marker"></i> Location</p>
+                <p><i class="fa fa-phone"></i> Call +01 1234567890</p>
+                <p><i class="fa fa-envelope"></i> demo@gmail.com</p>
+            </div>
+
+            <!-- BRAND / DESCRIPTION / SOCIAL -->
+            <div class="footer-box center-box">
+                <h3>Food papa</h3>
+                <p>
+                    Necessary, making this the first true generator on the Internet.
+                    It uses a dictionary of over 200 Latin words, combined with
+                </p>
+
+                <div class="footer-social">
+                    <a href="#"><i class="fa fa-facebook"></i></a>
+                    <a href="#"><i class="fa fa-twitter"></i></a>
+                    <a href="#"><i class="fa fa-linkedin"></i></a>
+                    <a href="#"><i class="fa fa-instagram"></i></a>
+                    <a href="#"><i class="fa fa-pinterest"></i></a>
+                </div>
+            </div>
+
+            <!-- OPENING HOURS -->
+            <div class="footer-box">
+                <h3>Opening Hours</h3>
+                <p>Everyday</p>
+                <p>10.00 Am -10.00 Pm</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 All Rights Reserved By Free Html Templates</p>
+            <p>© Distributed By ThemeWagon</p>
+        </div>
+    </footer>

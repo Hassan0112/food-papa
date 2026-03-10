@@ -1,0 +1,105 @@
+<div class="rider-orders-page">
+  <div class="rider-orders-shell">
+    <div class="rider-orders-header">
+      <div class="rider-orders-header-row">
+        <div>
+          <h2 class="rider-orders-title">My Active Orders</h2>
+          <p class="rider-orders-subtitle">
+            Yahan aapke claimed orders show honge. Har order pe next action available hoga.
+          </p>
+        </div>
+
+        <div class="rider-orders-header-actions">
+          <%= link_to "Available Orders", rider_orders_path, class: "rider-btn rider-btn--secondary" %>
+        </div>
+      </div>
+    </div>
+
+    <% if @orders.any? %>
+      <div class="rider-orders-grid">
+        <% @orders.each do |order| %>
+          <article id="<%= dom_id(order) %>" class="rider-order-card">
+            <div class="rider-order-top">
+              <div>
+                <div class="rider-order-number">Order #<%= order.id %></div>
+
+                <div class="rider-order-chips">
+                  <span class="rider-chip">Items: <%= order.order_items.size %></span>
+                </div>
+              </div>
+
+              <span class="rider-status-badge rider-status-badge--<%= order.status %>">
+                <%= order.status.humanize %>
+              </span>
+            </div>
+
+            <div class="rider-order-body">
+              <div class="rider-kv">
+                <div class="rider-kv-label">Restaurant</div>
+                <div class="rider-kv-value"><%= order.restaurant&.name || "N/A" %></div>
+              </div>
+
+              <div class="rider-kv">
+                <div class="rider-kv-label">Updated</div>
+                <div class="rider-kv-value"><%= order.updated_at.strftime("%b %d, %I:%M %p") %></div>
+              </div>
+            </div>
+
+            <div class="rider-order-actions">
+              <% if order.rider_id == current_user.id %>
+
+                <% if order.assigned? %>
+                  <%= button_to "Confirm Pickup",
+                        confirm_pickup_rider_order_path(order),
+                        method: :patch,
+                        data: { turbo_confirm: "Confirm you picked up Order ##{order.id}?" },
+                        class: "rider-btn rider-btn--primary rider-btn--cta" %>
+
+                <% elsif order.picked_up? %>
+                  <%= button_to "Start Delivery",
+                        start_delivery_rider_order_path(order),
+                        method: :patch,
+                        data: { turbo_confirm: "Start delivery for Order ##{order.id}?" },
+                        class: "rider-btn rider-btn--primary rider-btn--cta" %>
+
+                <% elsif order.out_for_delivery? %>
+                  <%= button_to "Mark Delivered",
+                         mark_delivered_rider_order_path(order),
+                        method: :patch,
+                        data: { turbo_confirm: "Mark Order ##{order.id} as delivered?" },
+                        class: "rider-btn rider-btn--primary rider-btn--cta" %>
+
+                <% else %>
+                  <button type="button" class="rider-btn rider-btn--primary rider-btn--cta" disabled>
+                    No action available
+                  </button>
+                <% end %>
+
+              <% else %>
+                <button type="button" class="rider-btn rider-btn--primary rider-btn--cta" disabled>
+                  Not your order
+                </button>
+              <% end %>
+
+              <%= link_to "Open",
+                    rider_order_path(order),
+                    class: "rider-btn rider-btn--secondary" %>
+            </div>
+
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="rider-empty-state">
+        <div class="rider-empty-title">No active orders</div>
+        <div class="rider-empty-text">
+          Abhi aapke paas koi claimed order nahi. Available orders me jaa kar claim karein.
+        </div>
+
+        <div style="margin-top: 12px;">
+          <%= link_to "Go to Available Orders", rider_orders_path, class: "rider-btn rider-btn--secondary" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

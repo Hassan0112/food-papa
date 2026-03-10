@@ -1,0 +1,48 @@
+<%= turbo_stream_from "rider_available_orders" %>
+
+<div class="rider-orders-page">
+  <div class="rider-orders-shell">
+
+    <div class="rider-orders-header">
+      <div class="rider-orders-header-row">
+        <div>
+          <h2 class="rider-orders-title">Available Orders</h2>
+          <p class="rider-orders-subtitle">
+            Claim an order to reserve it. Once claimed, it will no longer appear for other riders.
+          </p>
+        </div>
+
+        <div class="rider-orders-header-actions">
+          <% active_count = current_user.assigned_orders.where(status: [:assigned, :picked_up, :out_for_delivery]).count rescue nil %>
+
+          <%= link_to my_orders_rider_orders_path, class: "rider-btn rider-btn--secondary rider-btn--with-badge" do %>
+            My Active Orders
+            <% if active_count.present? && active_count > 0 %>
+              <span class="rider-badge"><%= active_count %></span>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <% if @orders.any? %>
+      <div id="available_orders" class="rider-orders-grid">
+        <%= render partial: "rider/orders/order_card", collection: @orders, as: :order %>
+      </div>
+    <% else %>
+      <div class="rider-empty-state">
+        <div class="rider-empty-title">No orders available</div>
+        <div class="rider-empty-text">
+          New pickup orders will show up here as soon as they're ready.
+        </div>
+
+        <div style="margin-top: 12px;">
+          <%= link_to "Go to My Active Orders",
+                my_orders_rider_orders_path,
+                class: "rider-btn rider-btn--secondary" %>
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+</div>

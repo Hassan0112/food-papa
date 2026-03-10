@@ -1,0 +1,36 @@
+// app/assets/stylesheets/admin_dashboard/_responsive.scss
+
+// Desktop spacing refinements
+@include respond(lg) {
+  .admin-header {
+    padding: 0 1.25rem;
+  }
+
+  .admin-container {
+    padding: 1.75rem;
+  }
+}
+
+// When sidebar collapses (optional), tighten main margin
+// Use this if you also toggle `.admin-sidebar.is-collapsed` via JS/Stimulus
+.admin-sidebar.is-collapsed ~ .admin-main {
+  @include respond(lg) {
+    margin-left: 84px;
+  }
+}
+
+// Better tap targets on small screens
+@media (max-width: 767px) {
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .table th, .table td {
+    padding: 0.75rem 0.85rem;
+    white-space: nowrap;
+  }
+
+  .admin-header__title {
+    font-size: 1rem;
+  }
+}

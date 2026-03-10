@@ -1,0 +1,76 @@
+<div class="adm-order-container">
+
+  <!-- Header -->
+  <div class="adm-order-header">
+    <h1>Order #<%= @order.id %></h1>
+    <span class="adm-status-badge adm-status-<%= @order.status %>">
+      <%= @order.status.humanize %>
+    </span>
+  </div>
+
+  <!-- Meta Information -->
+  <div class="adm-order-meta">
+    <div class="adm-meta-card">
+      <h3>Customer</h3>
+      <p><%= @order.user.email %></p>
+    </div>
+
+    <div class="adm-meta-card">
+      <h3>Payment</h3>
+      <p class="strong"><%= @order.payment_status.capitalize %></p>
+    </div>
+
+    <div class="adm-meta-card">
+      <h3>Total Amount</h3>
+      <p class="strong">$<%= @order.total_amount %></p>
+    </div>
+  </div>
+
+  <!-- Items -->
+  <h2 class="adm-section-title">Items</h2>
+
+  <table class="adm-items-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @order.order_items.each do |item| %>
+        <tr>
+          <td><%= item.menu_item.name %></td>
+          <td><%= item.quantity %></td>
+          <td>$<%= item.unit_price %></td>
+          <td>$<%= item.subtotal %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <!-- Status Update -->
+  <h2 class="adm-section-title">Update Status</h2>
+
+  <%= form_with url: update_status_admin_order_path(@order), method: :patch, class: "adm-status-form" do %>
+    
+    <select name="status" class="adm-select">
+      <option value="pending" <%= "selected" if @order.pending? %>>Pending</option>
+      <option value="preparing" <%= "selected" if @order.preparing? %>>Preparing</option>
+      <option value="ready_for_pickup" <%= "selected" if @order.ready_for_pickup? %>>Ready for Pickup</option>
+      <option value="assigned" <%= "selected" if @order.assigned? %>>Assigned</option>
+      <option value="picked_up" <%= "selected" if @order.picked_up? %>>Picked Up</option>
+      <option value="out_for_delivery" <%= "selected" if @order.out_for_delivery? %>>Out for Delivery</option>
+      <option value="delivered" <%= "selected" if @order.delivered? %>>Delivered</option>
+      <option value="cancelled" <%= "selected" if @order.cancelled? %>>Cancelled</option>
+    </select>
+
+    <button type="submit" class="adm-btn adm-btn-primary">
+      Update Status
+    </button>
+
+  <% end %>
+
+</div>

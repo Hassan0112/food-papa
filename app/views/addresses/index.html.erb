@@ -1,0 +1,14 @@
+<h1>My Addresses</h1>
+
+<%= link_to "Add New Address", new_address_path, class: "btn primary" %>
+
+<% @addresses.each do |addr| %>
+  <div class="address-card">
+    <p><strong><%= addr.street %></strong></p>
+    <p><%= addr.city %> - <%= addr.postal_code %></p>
+    <p>Phone: <%= addr.phone %></p>
+
+    <%= link_to "Edit", edit_address_path(addr), class: "btn small" %>
+    <%= link_to "Delete", address_path(addr), method: :delete, data: { confirm: "Delete this address?" }, class: "btn small delete" %>
+  </div>
+<% end %>

@@ -1,0 +1,54 @@
+<div id="order_tracking_<%= order.id %>" class="fd-track-container">
+  <h2 class="fd-track-title">Order Tracking</h2>
+
+  <div class="fd-track-info">
+    <p><strong>Order ID:</strong> <%= order.id %></p>
+
+    <p>
+      <strong>Status:</strong>
+      <span class="fd-status-badge fd-status-<%= order.status %>">
+        <%= order.status.humanize %>
+      </span>
+    </p>
+  </div>
+
+  <% if order.cancelled? %>
+    <div class="fd-track-cancelled">
+      This order has been cancelled.
+    </div>
+  <% else %>
+    <div class="fd-track-wrapper">
+      <div class="fd-track-line"></div>
+
+      <div class="fd-steps">
+        <div class="fd-step <%= 'active' if order.pending? || order.preparing? || order.ready_for_pickup? || order.assigned? || order.picked_up? || order.out_for_delivery? || order.delivered? %>">
+          <div class="circle"></div><span>Pending</span>
+        </div>
+
+        <div class="fd-step <%= 'active' if order.preparing? || order.ready_for_pickup? || order.assigned? || order.picked_up? || order.out_for_delivery? || order.delivered? %>">
+          <div class="circle"></div><span>Preparing</span>
+        </div>
+
+        <div class="fd-step <%= 'active' if order.ready_for_pickup? || order.assigned? || order.picked_up? || order.out_for_delivery? || order.delivered? %>">
+          <div class="circle"></div><span>Ready for Pickup</span>
+        </div>
+
+        <div class="fd-step <%= 'active' if order.assigned? || order.picked_up? || order.out_for_delivery? || order.delivered? %>">
+          <div class="circle"></div><span>Assigned</span>
+        </div>
+
+        <div class="fd-step <%= 'active' if order.picked_up? || order.out_for_delivery? || order.delivered? %>">
+          <div class="circle"></div><span>Picked Up</span>
+        </div>
+
+        <div class="fd-step <%= 'active' if order.out_for_delivery? || order.delivered? %>">
+          <div class="circle"></div><span>Out for Delivery</span>
+        </div>
+
+        <div class="fd-step <%= 'active' if order.delivered? %>">
+          <div class="circle"></div><span>Delivered</span>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

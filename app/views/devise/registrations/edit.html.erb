@@ -1,0 +1,101 @@
+<%# ------------------------------------------------------------
+   # Admin Profile (Devise edit)
+   # - Wrapped in .admin-profile to avoid CSS conflicts with global
+   #   classes like .field / .btn / .actions used elsewhere in app
+   # - data-page-title updates the top header title via admin.js
+   # ------------------------------------------------------------ %>
+<div class="admin-profile">
+  <div data-page-title="Profile" hidden></div>
+
+  <div class="profile-wrapper">
+    <div class="profile-card">
+      <h1 class="profile-title">Edit Profile</h1>
+
+      <%= form_for(resource,
+                   as: resource_name,
+                   url: registration_path(resource_name),
+                   html: { method: :put }) do |f| %>
+
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <!-- USER DETAILS -->
+        <div class="profile-section">
+          <h2>Personal Information</h2>
+
+          <div class="field">
+            <%= f.label :name %>
+            <%= f.text_field :name, placeholder: "Your Name" %>
+          </div>
+
+          <div class="field">
+            <%= f.label :phone %>
+            <%= f.text_field :phone, placeholder: "Phone Number" %>
+          </div>
+
+          <div class="field">
+            <%= f.label :email %>
+            <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+          </div>
+
+          <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+            <p class="pending-confirmation">
+              Waiting for confirmation: <%= resource.unconfirmed_email %>
+            </p>
+          <% end %>
+        </div>
+
+        <!-- PASSWORD SECTION -->
+        <div class="profile-section">
+          <h2>Change Password</h2>
+
+          <div class="field">
+            <%= f.label :password %>
+            <%= f.password_field :password,
+                                 autocomplete: "new-password",
+                                 placeholder: "Leave blank to keep current" %>
+
+            <% if @minimum_password_length %>
+              <small><%= @minimum_password_length %> characters minimum</small>
+            <% end %>
+          </div>
+
+          <div class="field">
+            <%= f.label :password_confirmation %>
+            <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+          </div>
+
+          <div class="field">
+            <%= f.label :current_password %>
+            <%= f.password_field :current_password,
+                                 autocomplete: "current-password",
+                                 placeholder: "Required to confirm changes" %>
+          </div>
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <div class="actions">
+          <%= f.submit "Update Profile", class: "btn primary" %>
+        </div>
+
+      <% end %>
+
+      <!-- DELETE ACCOUNT -->
+      <div class="danger-zone">
+        <h3>Delete Account</h3>
+        <p>If you delete your account, this action cannot be undone.</p>
+
+        <%= button_to "Delete My Account",
+              registration_path(resource_name),
+              method: :delete,
+              data: { confirm: "Are you sure? This action cannot be undone." },
+              class: "btn danger" %>
+      </div>
+
+      <div class="back-link">
+        <%= link_to "← Back",
+        (current_user&.admin? ? admin_root_path : root_path),
+        data: { turbo: false } %>
+      </div>
+    </div>
+  </div>
+</div>

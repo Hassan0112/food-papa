@@ -1,0 +1,60 @@
+<%# ------------------------------------------------------------
+   # Menu Card (Category-safe)
+   # ------------------------------------------------------------
+   # Problem: data-category kabhi kabhi blank aa raha tha, is liye
+   # filter buttons match nahi kar rahe thay.
+   #
+   # Fix:
+   # - category ko safe fallback do (uncategorized)
+   # - category ko normalize/slug banao (parameterize) taa-ke
+   #   "Burger", "burger ", "BURGER" sab "burger" ban jayein
+   # ------------------------------------------------------------ %>
+
+<% normalized_category = (category.presence || "uncategorized").to_s.parameterize %>
+
+<div class="menu-card <%= normalized_category %>" data-category="<%= normalized_category %>">
+  <div class="menu-img">
+    <% if image.respond_to?(:attached?) && image.attached? %>
+      <%= image_tag image, alt: item_name, loading: "lazy" %>
+    <% else %>
+      <%= image_tag "default_food.avif", alt: "Default food", loading: "lazy" %>
+    <% end %>
+  </div>
+
+  <div class="menu-content">
+    <h3 class="menu-restaurant"><%= restaurant_name.presence || "Restaurant" %></h3>
+    <p class="menu-item-name"><%= item_name %></p>
+
+    <div class="menu-bottom">
+      <span class="menu-price">$<%= price %></span>
+
+      <!-- Quantity group (NEW wrapper) -->
+      <div class="menu-qty">
+
+        <!-- Decrease -->
+        <button
+          type="button"
+          class="qty-btn qty-minus is-hidden"
+          data-action="remove-from-cart"
+          data-item-id="<%= item_id %>">
+          -
+        </button>
+
+        <!-- Count -->
+        <span class="qty-count is-hidden" data-qty="0">0</span>
+
+        <!-- Increase -->
+        <button
+          type="button"
+          class="qty-btn qty-plus"
+          data-action="add-to-cart"
+          data-item-id="<%= item_id %>">
+          +
+        </button>
+      </div>
+
+      <!-- Buy Now -->
+      <%= link_to "Buy Now", cart_path, class: "buy-now-btn" %>
+    </div>
+  </div>
+</div>

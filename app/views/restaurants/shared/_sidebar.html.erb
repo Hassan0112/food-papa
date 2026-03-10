@@ -1,0 +1,52 @@
+<aside class="admin-sidebar" id="sidebar" data-role="sidebar" aria-label="Sidebar navigation">
+  <div class="admin-sidebar__brand">
+    <div class="admin-sidebar__logo" aria-hidden="true"></div>
+    <div class="admin-sidebar__brand-text">Restaurant</div>
+  </div>
+
+  <nav class="admin-sidebar__nav" aria-label="Primary">
+    <%= link_to restaurants_root_path,
+      class: "admin-sidebar__item",
+      data: { turbo_frame: "restaurant_content" } do %>
+      <i class="fa-solid fa-gauge" aria-hidden="true"></i>
+      <span class="admin-sidebar__label">Dashboard</span>
+    <% end %>
+
+    <%= link_to restaurants_menu_items_path,
+      class: "admin-sidebar__item",
+      data: { turbo_frame: "restaurant_content" } do %>
+      <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+      <span class="admin-sidebar__label">Menu Items</span>
+    <% end %>
+
+    <%= link_to restaurants_orders_path,
+        class: "admin-sidebar__item",
+        data: { turbo_frame: "restaurant_content" } do %>
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        <span class="admin-sidebar__label">Orders</span>
+    <% end %>
+
+    <%= link_to restaurants_analytics_path,
+        class: "admin-sidebar__item",
+        data: { turbo_frame: "restaurant_content" } do %>
+        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+        <span class="admin-sidebar__label">Analytics</span>
+    <% end %>
+    <%= link_to restaurants_settings_path,
+        class: "admin-sidebar__item",
+        data: { turbo_frame: "restaurant_content" } do %>
+        <i class="fa-solid fa-gear" aria-hidden="true"></i>
+        <span class="admin-sidebar__label">Settings</span>
+    <% end %>
+
+  </nav>
+
+  <div class="admin-sidebar__footer">
+    <%= link_to destroy_user_session_path,
+      data: { turbo_method: :delete },
+      class: "admin-sidebar__item" do %>
+      <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+      <span class="admin-sidebar__label">Logout</span>
+    <% end %>
+  </div>
+</aside>

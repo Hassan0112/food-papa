@@ -1,0 +1,135 @@
+/* Container */
+.adm-order-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Header */
+.adm-order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.adm-order-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Status Badge */
+.adm-status-badge {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: capitalize;
+  color: #fff;
+}
+
+.adm-status-pending          { background: #ffb74d; }
+.adm-status-ready_for_pickup { background: #66bb6a; }
+.adm-status-assigned         { background: #66bb6a; }
+.adm-status-picked_up        { background: #66bb6a; }
+.adm-status-preparing        { background: #29b6f6; }
+.adm-status-out_for_delivery { background: #7e57c2; }
+.adm-status-delivered        { background: #66bb6a; }
+.adm-status-cancelled        { background: #ef5350; }
+
+/* Meta Info Cards */
+.adm-order-meta {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.adm-meta-card {
+  flex: 1;
+  background: #f8f9fc;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e0e4ee;
+}
+
+.adm-meta-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #444;
+}
+
+.adm-meta-card p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.adm-meta-card .strong {
+  font-size: 18px;
+}
+
+/* Section Title */
+.adm-section-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  margin-top: 25px;
+}
+
+/* Items Table */
+.adm-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  margin-bottom: 20px;
+}
+
+.adm-items-table th,
+.adm-items-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.adm-items-table th {
+  background: #f3f5f9;
+  font-weight: 600;
+}
+
+/* Form */
+.adm-status-form {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.adm-select {
+  padding: 10px 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Buttons */
+.adm-btn {
+  padding: 10px 16px;
+  border: none;
+  background: #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.adm-btn-primary {
+  background: #1565c0;
+  color: #fff;
+  font-weight: bold;
+}
+
+.adm-btn-primary:hover {
+  background: #0d47a1;
+}

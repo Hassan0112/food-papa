@@ -1,0 +1,5 @@
+<%= turbo_stream_from "order_tracking_#{@order.id}" %>
+
+<div id="order_tracking_<%= @order.id %>">
+  <%= render "orders/tracking", order: @order %>
+</div>

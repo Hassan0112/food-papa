@@ -1,0 +1,70 @@
+
+
+  <% cart = session[:cart] || {} %>
+  <% menu_items = MenuItem.where(id: cart.keys) %>
+
+  <% if cart.blank? || menu_items.blank? %>
+    <p class="empty-cart">Cart is empty</p>
+  <% else %>
+
+    <!-- MINI CART LIST -->
+    <div class="mini-cart">
+      <div class="mini-cart__list">
+
+        <% total = 0 %>
+
+        <% menu_items.each do |item| %>
+          <% qty = cart[item.id.to_s].to_i %>
+          <% next if qty <= 0 %>
+
+          <% line_total = (item.price.to_f * qty) %>
+          <% total += line_total %>
+
+          <div class="mini-cart__item" data-item-id="<%= item.id %>">
+
+            <!-- Item Image -->
+            <%= image_tag(
+              item.image.present? ? item.image : "default_food.avif",
+              class: "mini-cart__thumb",
+              alt: item.name
+            ) %>
+
+            
+            <!-- Item Meta -->
+            <div class="mini-cart__meta">
+              <div class="mini-cart__name"><%= item.name %></div>
+              <div class="mini-cart__sub">
+                <span class="mini-cart__qty"><%= qty %>×</span>
+                <span class="mini-cart__unit">$<%= item.price %></span>
+              </div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="mini-cart__right">
+              <div class="mini-cart__line">$<%= sprintf('%.2f', line_total) %></div>
+              <button
+                class="mini-cart__remove"
+                type="button"
+                title="Remove"
+                data-action="remove-mini-cart"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        <% end %>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="mini-cart__footer">
+        <div class="mini-cart__total">
+          <span>Total</span>
+          <strong>$<%= sprintf('%.2f', total) %></strong>
+        </div>
+
+        <a class="mini-cart__cta" href="/cart">View Cart</a>
+      </div>
+    </div>
+
+  <% end %>

@@ -1,0 +1,41 @@
+<article id="<%= dom_id(order) %>" class="rider-order-card">
+  <div class="rider-order-top">
+    <div>
+      <div class="rider-order-number">Order #<%= order.id %></div>
+
+      <div class="rider-order-chips">
+        <span class="rider-chip">
+          Items: <%= order.order_items.size %>
+        </span>
+      </div>
+    </div>
+
+    <span class="rider-status-badge rider-status-badge--<%= order.status %>">
+      <%= order.status.humanize %>
+    </span>
+  </div>
+
+  <div class="rider-order-body">
+    <div class="rider-kv">
+      <div class="rider-kv-label">Restaurant</div>
+      <div class="rider-kv-value"><%= order.restaurant&.name || "N/A" %></div>
+    </div>
+
+    <div class="rider-kv">
+      <div class="rider-kv-label">Created</div>
+      <div class="rider-kv-value"><%= order.created_at.strftime("%b %d, %I:%M %p") %></div>
+    </div>
+  </div>
+
+  <div class="rider-order-actions">
+    <%= button_to "Claim Order",
+          claim_rider_order_path(order),
+          method: :post,
+          data: { turbo_confirm: "Claim this order?" },
+          class: "rider-btn rider-btn--primary" %>
+
+    <%= link_to "View Details",
+          rider_order_path(order),
+          class: "rider-btn rider-btn--secondary" %>
+  </div>
+</article>

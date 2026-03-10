@@ -1,0 +1,239 @@
+<div class="rider-ui">
+  <div class="rider-ui__container">
+
+    <!-- Top Bar -->
+    <header class="rider-topbar">
+      <div class="rider-topbar__left">
+        <div class="rider-topbar__title">
+          Order <span class="rider-topbar__id">#<%= @order.id %></span>
+        </div>
+
+        <div class="rider-topbar__chips">
+          <span class="rider-pill">Items: <%= @order.order_items.size %></span>
+          <span class="rider-pill">Created: <%= @order.created_at.strftime("%b %d, %I:%M %p") %></span>
+          <% if @order.claimed_at.present? %>
+            <span class="rider-pill">Claimed: <%= @order.claimed_at.strftime("%b %d, %I:%M %p") %></span>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="rider-topbar__right">
+        <span class="rider-status rider-status--<%= @order.status %>">
+          <%= @order.status.humanize %>
+        </span>
+      </div>
+    </header>
+
+    <!-- Slim Guidance Strip -->
+    <section class="rider-alert">
+      <% if @order.ready_for_pickup? && @order.rider_id.nil? %>
+        <div class="rider-alert__main">
+          <div class="rider-alert__title">Ready for pickup</div>
+          <div class="rider-alert__text">
+            Claim kar ke aap is order ko reserve kar lenge. Claim ke baad yeh dusre riders ko show nahi hoga.
+          </div>
+        </div>
+        <div class="rider-alert__meta">
+          Next: <strong>Claim Order</strong>
+        </div>
+
+      <% elsif @order.assigned? && @order.rider_id == current_user.id %>
+        <div class="rider-alert__main">
+          <div class="rider-alert__title">Assigned to you</div>
+          <div class="rider-alert__text">
+            Restaurant se order receive kar ke “Confirm Pickup” press karein.
+          </div>
+        </div>
+        <div class="rider-alert__meta">
+          Next: <strong>Confirm Pickup</strong>
+        </div>
+
+      <% elsif @order.picked_up? && @order.rider_id == current_user.id %>
+        <div class="rider-alert__main">
+          <div class="rider-alert__title">Picked up</div>
+          <div class="rider-alert__text">
+            Pickup confirm ho chuka hai. Ab delivery process continue karein.
+          </div>
+        </div>
+        <div class="rider-alert__meta">
+          Next: <strong>Out for Delivery</strong>
+        </div>
+
+      <% elsif @order.rider_id.present? && @order.rider_id != current_user.id %>
+        <div class="rider-alert__main">
+          <div class="rider-alert__title">Already claimed</div>
+          <div class="rider-alert__text">
+            Yeh order kisi aur rider ne claim kar liya hai.
+          </div>
+        </div>
+        <div class="rider-alert__meta">
+          Next: <strong>Back</strong>
+        </div>
+
+      <% else %>
+        <div class="rider-alert__main">
+          <div class="rider-alert__title">Order details</div>
+          <div class="rider-alert__text">
+            Order ka current status aur items yahan view karein.
+          </div>
+        </div>
+      <% end %>
+    </section>
+
+    <!-- Main Grid -->
+    <div class="rider-grid">
+      <!-- Left: Details -->
+      <section class="rider-card rider-card--details">
+        <div class="rider-card__head">
+          <div>
+            <div class="rider-card__title">Job Details</div>
+            <div class="rider-card__sub">Pickup aur drop-off information for execution.</div>
+          </div>
+        </div>
+
+        <div class="rider-card__body">
+
+          <div class="rider-split">
+            <!-- Pickup -->
+            <div class="rider-panel">
+              <div class="rider-panel__title">Pickup</div>
+
+              <div class="rider-kv2">
+                <div class="rider-kv2__label">Restaurant</div>
+                <div class="rider-kv2__value"><%= @order.restaurant&.name || "N/A" %></div>
+              </div>
+
+              <% if @order.restaurant&.respond_to?(:address) && @order.restaurant.address.present? %>
+                <div class="rider-kv2">
+                  <div class="rider-kv2__label">Address</div>
+                  <div class="rider-kv2__value"><%= @order.restaurant.address %></div>
+                </div>
+              <% end %>
+
+              <div class="rider-kv2">
+                <div class="rider-kv2__label">Payment</div>
+                <div class="rider-kv2__value"><%= @order.payment_status.to_s.humanize %></div>
+              </div>
+
+              <div class="rider-kv2">
+                <div class="rider-kv2__label">Total</div>
+                <div class="rider-kv2__value">$<%= @order.total_amount %></div>
+              </div>
+            </div>
+
+            <!-- Drop-off -->
+            <div class="rider-panel">
+              <div class="rider-panel__title">Drop-off</div>
+
+              <div class="rider-kv2">
+                <div class="rider-kv2__label">Customer</div>
+                <div class="rider-kv2__value"><%= @order.user&.email || "N/A" %></div>
+              </div>
+
+              <% if @order.respond_to?(:delivery_address) && @order.delivery_address.present? %>
+                <div class="rider-kv2">
+                  <div class="rider-kv2__label">Delivery Address</div>
+                  <div class="rider-kv2__value"><%= @order.delivery_address %></div>
+                </div>
+              <% end %>
+
+              <div class="rider-kv2">
+                <div class="rider-kv2__label">Assigned Rider</div>
+                <div class="rider-kv2__value">
+                  <% if @order.rider_id.present? %>
+                    <%= @order.rider_id == current_user.id ? "You" : "Another rider" %>
+                  <% else %>
+                    Not assigned yet
+                  <% end %>
+                </div>
+              </div>
+
+              <div class="rider-kv2">
+                <div class="rider-kv2__label">Updated</div>
+                <div class="rider-kv2__value"><%= @order.updated_at.strftime("%b %d, %I:%M %p") %></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Right: Items -->
+      <aside class="rider-card rider-card--items">
+        <div class="rider-card__head">
+          <div>
+            <div class="rider-card__title">Items</div>
+            <div class="rider-card__sub">Quick verification before pickup.</div>
+          </div>
+        </div>
+
+        <div class="rider-card__body rider-card__body--items">
+          <% if @order.order_items.any? %>
+            <div class="rider-items">
+              <% @order.order_items.each do |item| %>
+                <div class="rider-item">
+                  <div class="rider-item__left">
+                    <div class="rider-item__name"><%= item.menu_item&.name || "Item" %></div>
+                    <div class="rider-item__meta">
+                      Qty: <%= item.quantity %> • Unit: $<%= item.unit_price %>
+                    </div>
+                  </div>
+                  <div class="rider-item__right">
+                    $<%= item.subtotal %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="rider-empty">
+              <div class="rider-empty__title">No items found</div>
+              <div class="rider-empty__text">Is order me items available nahi.</div>
+            </div>
+          <% end %>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Sticky Footer Actions -->
+    <footer class="rider-footer">
+      <div class="rider-footer__right">
+        <% if @order.ready_for_pickup? && @order.rider_id.nil? %>
+          <%= button_to "Claim Order",
+                claim_rider_order_path(@order),
+                method: :post,
+                form: { data: { turbo: false } },
+                class: "rider-btn rider-btn--primary" %>
+
+        <% elsif @order.assigned? && @order.rider_id == current_user.id %>
+          <%= button_to "Confirm Pickup",
+                confirm_pickup_rider_order_path(@order),
+                method: :patch,
+                form: { data: { turbo: false } },
+                class: "rider-btn rider-btn--primary" %>
+
+        <% elsif @order.picked_up? && @order.rider_id == current_user.id %>
+          <%= button_to "Start Delivery",
+                start_delivery_rider_order_path(@order),
+                method: :patch,
+                form: { data: { turbo: false } },
+                class: "rider-btn rider-btn--primary" %>
+
+        <% elsif @order.out_for_delivery? && @order.rider_id == current_user.id %>
+          <%= button_to "Mark Delivered",
+                mark_delivered_rider_order_path(@order),
+                method: :patch,
+                form: { data: { turbo: false } },
+                class: "rider-btn rider-btn--primary" %>
+
+        <% else %>
+          <button type="button" class="rider-btn rider-btn--primary" disabled>
+            No action available
+          </button>
+        <% end %>
+
+        <%= link_to "Open", rider_order_path(@order), class: "rider-btn rider-btn--secondary" %>
+      </div>
+    </footer>
+
+  </div>
+</div>

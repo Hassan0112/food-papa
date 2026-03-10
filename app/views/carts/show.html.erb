@@ -1,0 +1,89 @@
+<div class="fd-cart-container">
+
+  <div class="fd-cart-box">
+
+    <div class="fd-cart-header">
+      <span class="fd-cart-icon">🛒</span>
+      <h1>Your Cart</h1>
+    </div>
+
+    <% if session[:cart].blank? %>
+
+      <div class="fd-empty-state">
+        <p>Your cart is empty.</p>
+        <%= link_to "Back to Menu", root_path, class: "fd-btn fd-btn-primary" %>
+      </div>
+
+    <% else %>
+
+      <table class="fd-cart-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @cart_items.each do |item| %>
+            <tr>
+              <td><%= item[:menu_item].name %></td>
+              <td><%= item[:quantity] %></td>
+              <td>$<%= item[:menu_item].price %></td>
+              <td>$<%= item[:subtotal] %></td>
+              <td class="qty-controls">
+
+                <!-- Minus Button -->
+                <%= button_to update_item_cart_path(item[:menu_item].id),
+                    method: :post,
+                    params: { quantity: [item[:quantity] - 1, 0].max },
+                    class: "qty-btn minus",
+                    data: { turbo: false } do %>
+                  -
+                <% end %>
+
+                <!-- Current Quantity -->
+                <span class="qty-value"><%= item[:quantity] %></span>
+
+                <!-- Plus Button -->
+                <%= button_to update_item_cart_path(item[:menu_item].id),
+                    method: :post,
+                    params: { quantity: item[:quantity] + 1 },
+                    class: "qty-btn plus" ,
+                    data: { turbo: false } do %>
+                  +
+                <% end %>
+
+              </td>
+              <td>
+                <%= button_to remove_item_cart_path(item[:menu_item].id),
+                    method: :post, class: "fd-remove-btn" do %>
+                  ✖
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+      <div class="fd-total-section">
+        <span>Total:</span>
+        <strong>$<%= @total %></strong>
+      </div>
+
+      <div class="fd-action-row">
+        <% if user_signed_in? %>
+          <%= link_to "Proceed to Checkout", new_checkout_path, class: "fd-btn fd-btn-primary fd-btn-large" %>
+        <% else %>
+          <%= link_to "Proceed to Checkout", new_checkout_path, class: "fd-btn fd-btn-primary fd-btn-large" %>
+        <% end %>
+        <%= link_to "Back to Menu", root_path, class: "fd-btn fd-btn-dark" %>
+      </div>
+
+    <% end %>
+
+  </div>
+</div>

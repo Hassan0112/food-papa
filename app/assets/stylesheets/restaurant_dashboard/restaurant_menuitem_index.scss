@@ -1,0 +1,125 @@
+/* Wrapper */
+.mi-wrapper {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+/* Header section */
+.mi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.mi-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.mi-subtitle {
+  color: #666;
+  font-size: 14px;
+}
+
+/* Buttons & upload area */
+.mi-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.mi-btn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.mi-btn-download {
+  background: #2563eb;
+  color: white;
+}
+
+.mi-btn-download:hover {
+  background: #1e4fc9;
+}
+
+.mi-btn-upload {
+  background: #10b981;
+  color: white;
+}
+
+.mi-btn-upload:hover {
+  background: #0c9464;
+}
+
+/* File input beautify */
+.mi-upload-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.mi-filebox {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mi-filebox:hover {
+  background: #e5e7eb;
+}
+
+.mi-file-input {
+  display: none;
+}
+
+/* Table card */
+.mi-table-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+/* Table styling */
+.mi-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mi-table thead {
+  background: #f9fafb;
+}
+
+.mi-table th,
+.mi-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+/* Status badge */
+.mi-status {
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mi-status-active { background: #10b981; }
+.mi-status-inactive { background: #ef4444; }
+.mi-status-available { background: #2563eb; }
+.mi-status-soldout { background: #6b7280; }

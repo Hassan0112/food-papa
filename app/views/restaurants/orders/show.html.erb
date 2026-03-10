@@ -1,0 +1,90 @@
+<%= turbo_stream_from "order_tracking_#{@order.id}" %>
+<div class="adm-order-container">
+  <!-- Header -->
+  <div class="adm-order-header">
+    <h1>Order #<%= @order.id %></h1>
+
+    <span class="adm-status-badge adm-status-<%= @order.status %>">
+      <%= @order.status.humanize %>
+    </span>
+  </div>
+
+  <!-- Meta Information -->
+  <div class="adm-order-meta">
+    <div class="adm-meta-card">
+      <h3>Customer</h3>
+      <p><%= @order.user&.email || "—" %></p>
+    </div>
+
+    <div class="adm-meta-card">
+      <h3>Payment</h3>
+      <p class="strong"><%= @order.payment_status.to_s.capitalize %></p>
+    </div>
+
+    <div class="adm-meta-card">
+      <h3>Total Amount</h3>
+      <p class="strong">$<%= @order.total_amount %></p>
+    </div>
+  </div>
+
+  <!-- Items -->
+  <h2 class="adm-section-title">Items</h2>
+
+  <table class="adm-items-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @order.order_items.each do |item| %>
+        <tr>
+          <td><%= item.menu_item&.name || "—" %></td>
+          <td><%= item.quantity %></td>
+          <td>$<%= item.unit_price %></td>
+          <td>$<%= item.subtotal %></td>
+        </tr>
+      <% end %>
+
+      <% if @order.order_items.blank? %>
+        <tr>
+          <td colspan="4" class="admin-muted">No items found for this order.</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <!-- Status Update (Restaurant-side)
+       NOTE: Keep allowed statuses aligned with your business workflow.
+       If you want restaurant to only move forward, restrict options in controller. -->
+  <h2 class="adm-section-title">Update Status</h2>
+
+  <%= form_with url: update_status_restaurants_order_path(@order),
+                method: :patch,
+                class: "adm-status-form",
+                data: { turbo_frame: "restaurant_content" } do %>
+
+    <select name="status" class="adm-select">
+      <option value="pending" <%= "selected" if @order.status == "pending" %>>Pending</option>
+      <option value="preparing" <%= "selected" if @order.status == "preparing" %>>Preparing</option>
+      <option value="ready_for_pickup" <%= "selected" if @order.status == "ready_for_pickup" %>>Ready for Pickup</option>
+      <option value="cancelled" <%= "selected" if @order.status == "cancelled" %>>Cancelled</option>
+    </select>
+
+    <button type="submit" class="adm-btn adm-btn-primary">
+      Update Status
+    </button>
+
+  <% end %>
+
+  <div style="margin-top: 16px;">
+    <%= link_to "Back to Orders",
+          restaurants_orders_path,
+          class: "fd-action-btn",
+          data: { turbo_frame: "restaurant_content" } %>
+  </div>
+</div>

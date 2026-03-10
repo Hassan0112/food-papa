@@ -1,0 +1,60 @@
+<%= form_with model: [:restaurants, @menu_item], data: { turbo_frame: "restaurant_content" } do |f| %>
+  <% if @menu_item.errors.any? %>
+    <div class="admin-muted" style="margin-bottom: 12px;">
+      <%= @menu_item.errors.full_messages.first %>
+    </div>
+  <% end %>
+
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <strong><%= @menu_item.new_record? ? "New Menu Item" : "Edit Menu Item" %></strong>
+      <span class="admin-muted"><%= current_restaurant.name %></span>
+    </div>
+
+    <table class="table">
+      <tbody>
+        <tr>
+          <td><strong>Name</strong></td>
+          <td><%= f.text_field :name, class: "adm-select", required: true %></td>
+        </tr>
+
+        <tr>
+          <td><strong>Description</strong></td>
+          <td><%= f.text_area :description, class: "adm-select", rows: 3 %></td>
+        </tr>
+
+        <tr>
+          <td><strong>Price</strong></td>
+          <td><%= f.number_field :price, step: 0.01, class: "adm-select", required: true %></td>
+        </tr>
+
+        <tr>
+          <td><strong>Category</strong></td>
+          <td>
+            <%= f.select :category, MenuItem::CATEGORIES, {}, class: "adm-select" %>
+          </td>
+        </tr>
+
+        <tr>
+          <td><strong>Status</strong></td>
+          <td>
+            <%= f.select :status, MenuItem::STATUSES, {}, class: "adm-select" %>
+          </td>
+        </tr>
+
+        <tr>
+          <td><strong>Image</strong></td>
+          <td><%= f.file_field :image, class: "adm-select", accept: "image/*" %></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="display:flex; gap: 10px; justify-content:flex-end; padding: 14px;">
+      <%= link_to "Cancel", restaurants_menu_items_path,
+        class: "fd-action-btn",
+        data: { turbo_frame: "restaurant_content" } %>
+
+      <%= f.submit (@menu_item.new_record? ? "Create" : "Update"), class: "adm-btn adm-btn-primary" %>
+    </div>
+  </div>
+<% end %>

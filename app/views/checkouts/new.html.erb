@@ -1,0 +1,82 @@
+<% content_for :head do %>
+  <script src="https://js.stripe.com/v3/"></script>
+  <% 
+    # Try both public_key and publishable_key
+    stripe_public_key = Rails.application.credentials.dig(:stripe, :public_key) || 
+                         Rails.application.credentials.dig(:stripe, :publishable_key) ||
+                         'pk_test_placeholder'
+  %>
+  <meta name="stripe-public-key" content="<%= stripe_public_key %>">
+<% end %>
+
+<section class="fd-checkout-section">
+  <div class="fd-checkout-container">
+
+    <h1 class="fd-checkout-title">Checkout</h1>
+
+    <% if @menu_items.present? %>
+
+      <!-- Order Summary -->
+      <div class="fd-checkout-summary">
+        <h2>Order Summary</h2>
+        <table class="fd-summary-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% total = 0 %>
+            <% @menu_items.each do |item| %>
+              <% qty = @cart[item.id.to_s] %>
+              <% subtotal = item.price * qty %>
+              <% total += subtotal %>
+              <tr>
+                <td><%= item.name %></td>
+                <td><%= qty %></td>
+                <td><%= number_to_currency(item.price) %></td>
+                <td><%= number_to_currency(subtotal) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" class="fd-total-label"><strong>Total</strong></td>
+              <td class="fd-total-amount"><strong><%= number_to_currency(total) %></strong></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Payment Details -->
+      <div class="fd-checkout-payment-box">
+        <h2>Payment Details</h2>
+
+        <form id="payment-form">
+          <div id="payment-element"></div>
+
+          <div id="payment-errors" class="payment-errors"></div>
+
+          <button id="submit-button" class="fd-btn fd-btn-primary fd-btn-large">
+            Pay Now
+          </button>
+        </form>
+      </div>
+
+    <% else %>
+      <div class="fd-empty-checkout">
+        <p>Your cart is empty.</p>
+        <%= link_to "Browse Menu", root_path, class: "fd-btn fd-btn-primary" %>
+      </div>
+    <% end %>
+
+  </div>
+</section>
+
+<script type="module">
+  import "checkout";
+</script>
+

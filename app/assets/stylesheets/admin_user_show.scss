@@ -1,0 +1,138 @@
+/* Wrapper */
+.fd-user-details-wrapper {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: "Inter", sans-serif;
+}
+
+/* Header */
+.fd-user-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+.fd-user-subtitle {
+  color: #777;
+  margin-top: 4px;
+  margin-bottom: 25px;
+}
+
+/* Card */
+.fd-user-card {
+  background: #fff;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* Section Title */
+.fd-section-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* User Info Grid */
+.fd-user-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.fd-info-block .label {
+  display: block;
+  font-size: 13px;
+  color: #666;
+}
+.fd-info-block .value {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* Role Badges */
+.fd-role-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.fd-role-admin {
+  background: #d93025;
+}
+.fd-role-staff {
+  background: #1a73e8;
+}
+.fd-role-regular {
+  background: #5c6bc0;
+}
+
+/* Orders Table */
+.fd-orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.fd-orders-table th {
+  background: #f7f9fc;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #444;
+  border-bottom: 2px solid #e6e6e6;
+}
+
+.fd-orders-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.fd-orders-table tr:hover {
+  background: #fafafa;
+}
+
+/* Status Badges */
+.fd-status-badge {
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.fd-status-pending { background: #fbbc04; }
+.fd-status-preparing { background: #1a73e8; }
+.fd-status-out_for_delivery { background: #34a853; }
+.fd-status-delivered { background: #0b8043; }
+.fd-status-cancelled { background: #d93025; }
+
+/* Buttons */
+.fd-btn {
+  padding: 8px 14px;
+  text-decoration: none;
+  background: #1a73e8;
+  color: #fff !important;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: 0.2s;
+}
+.fd-btn:hover {
+  background: #1059b2;
+}
+
+.fd-btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Empty message */
+.fd-empty-msg {
+  padding: 14px;
+  background: #f7f9fc;
+  border-radius: 6px;
+  color: #666;
+}

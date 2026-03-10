@@ -1,0 +1,109 @@
+<div class="admin-container dashboard">
+  <%# -------------------------------
+     # Page header + KPI cards (real DB snapshot)
+     # Expects: @kpis from controller
+     # ------------------------------- %>
+  <%= render "admin/shared/kpi_cards",
+    title: "Users",
+    subtitle: "Overview of all customers & staff in the system",
+    kpis: @kpis %>
+
+  <%# -------------------------------
+     # Users table card
+     # - Uses orders_count (aggregated) instead of user.orders.count (expensive)
+     # - Includes a simple search input wired to params[:q]
+     # - Adds: total users count + clear filter button + empty-state row
+     #
+     # IMPORTANT:
+     # - Do NOT render any "View user" link in the toolbar because there is no `user`
+     #   variable available there. User-specific links must live inside the @users loop.
+     # ------------------------------- %>
+  <div class="table-wrap" style="margin-top: 1rem;">
+    <div class="table-toolbar">
+      <strong>Registered Users</strong>
+
+      <div style="display:flex; align-items:center; gap:.75rem;">
+        <%# Total rows shown (post-filter) %>
+        <span class="admin-muted"><%= @users_total %> users</span>
+
+        <%# Search form (GET) - sends q param to controller %>
+        <form method="get" action="<%= admin_users_path %>" class="search" style="max-width: 360px;">
+          <i class="fa-solid fa-magnifying-glass search__icon" aria-hidden="true"></i>
+          <input class="input search__input"
+                 type="search"
+                 name="q"
+                 value="<%= @search_query %>"
+                 placeholder="Search name/email…"
+                 aria-label="Search users" />
+        </form>
+
+        <%# Show "Clear" only when search is active %>
+        <% if @search_query.present? %>
+          <%= link_to "Clear", admin_users_path, class: "btn btn-ghost", style: "padding:.35rem .6rem;" %>
+        <% end %>
+      </div>
+    </div>
+
+    <table class="table" aria-label="Users table">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Sign-up Date</th>
+          <th>Total Orders</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <%# Each row is a real user record from @users %>
+        <% @users.each do |user| %>
+          <tr>
+            <td><%= user.email %></td>
+
+            <td>
+              <%# Role badge (kept compatible with your existing role classes) %>
+              <% if user.respond_to?(:role) && user.role.present? %>
+                <span class="fd-role-badge fd-role-<%= user.role %>">
+                  <%= user.role.to_s.capitalize %>
+                </span>
+              <% else %>
+                <span class="fd-role-badge">—</span>
+              <% end %>
+            </td>
+
+            <td><%= user.created_at.strftime("%d %b %Y") %></td>
+
+            <td>
+              <%# orders_count comes from: SELECT COUNT(orders.id) AS orders_count in controller %>
+              <%= user.try(:orders_count) || 0 %>
+            </td>
+
+            <td style="text-align:right;">
+              <%# User-specific route requires an ID, so we pass the user object%> 
+              <%= link_to "View",
+                    admin_user_path(user),
+                    class: "admin-view-more-btn btn-primary",
+                    style: "padding:.35rem .75rem;",
+                    aria: { label: "View details for #{user.email}" } %>
+            </td>
+          </tr>
+        <% end %>
+
+        <%# Empty state row (when no users match filter) %>
+        <% if @users.blank? %>
+          <tr>
+            <td colspan="5" class="admin-muted">No users found.</td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+      <%# -------------------------------
+      # Pagination controls (Kaminari)
+      # - Keeps search query while paging
+      # ------------------------------- %>
+    <div style="margin-top: 1rem; display:flex; justify-content:center;">
+      <%= paginate @users, params: { q: @search_query } %>
+    </div>
+  </div>
+</div>

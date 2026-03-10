@@ -1,0 +1,72 @@
+// app/assets/stylesheets/admin_dashboard/_mixins.scss
+
+@function bp($key) {
+  @return map-get($breakpoints, $key);
+}
+
+@mixin respond($key) {
+  @media (min-width: bp($key)) {
+    @content;
+  }
+}
+
+@mixin flex-center($gap: 0.5rem) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $gap;
+}
+
+@mixin focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ad-focus-ring);
+}
+
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@mixin button-variant($bg, $color: #fff) {
+  background: $bg;
+  color: $color;
+  border: 1px solid transparent;
+
+  &:hover {
+    filter: brightness(0.97);
+    transform: translateY(-1px);
+    box-shadow: var(--ad-shadow-sm);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@mixin surface {
+  background: var(--ad-color-surface);
+  border: 1px solid var(--ad-color-border);
+  border-radius: var(--ad-radius);
+  box-shadow: var(--ad-shadow-sm);
+}

@@ -1,0 +1,108 @@
+    <!-- ==================================================
+        CART POPUP OVERLAY
+        Appears when user adds item to cart
+    ================================================== -->
+    <div id="cartPopupOverlay" class="popup-overlay hidden">
+
+    <!-- ==========================================
+        POPUP CARD (Large – menu-card style)
+    =========================================== -->
+    <div class="popup-card large">
+
+        <!-- ❌ Close button (top-right corner) -->
+        <button
+        class="popup-close"
+        id="popupCloseBtn"
+        aria-label="Close popup">
+        ✕
+        </button>
+
+        <!-- ======================================
+            HEADER / STATUS BADGE
+        ======================================= -->
+        <div class="popup-header">
+        <span class="popup-badge">
+            Item added to cart
+        </span>
+        </div>
+
+        <!-- ======================================
+            ITEM IMAGE
+        ======================================= -->
+        <div class="popup-image">
+        <img
+            id="popupItemImage"
+            src=""
+            alt="Selected menu item image">
+        </div>
+
+        <!-- ======================================
+            ITEM DETAILS CONTENT
+        ======================================= -->
+        <div class="popup-content">
+
+        <!-- Item name -->
+        <h3 id="popupItemName"></h3>
+
+        <!-- ===============================
+            PRICE INFORMATION
+        =============================== -->
+        <div class="popup-price-row">
+
+            <!-- Unit price -->
+            <span class="unit-price">
+            Price: $
+            <span id="popupUnitPrice"></span>
+            </span>
+
+            <!-- Total price -->
+            <span class="total-price">
+            Total: $
+            <span id="popupTotalPrice"></span>
+            </span>
+
+        </div>
+
+        <!-- ===============================
+            ACTIONS AREA
+            (Qty + Continue + Checkout)
+        =============================== -->
+        <div class="popup-actions">
+
+            <!-- -----------------------------
+                Row 1: Quantity + Continue
+            ------------------------------ -->
+            <div class="popup-actions-top">
+
+            <!-- Quantity controls -->
+            <div class="popup-qty">
+                <button id="popupMinus" class="qty-btn">-</button>
+                <span id="popupQty">0</span>
+                <button id="popupPlus" class="qty-btn">+</button>
+            </div>
+
+            <!-- Continue shopping -->
+             <button
+                 id="popupContinueBtn"
+                 class="popup-continue-btn">
+                 Continue Shopping
+             </button>
+
+            </div>
+
+            <!-- -----------------------------
+                Row 2: Checkout (Primary CTA)
+            ------------------------------ -->
+            <div class="popup-actions-bottom">
+                <button type="button" class="popup-checkout-btn" id="popupAddedBtn">
+                    Added to Cart
+                </button>
+            </div>
+
+        </div> <!-- /popup-actions -->
+
+        </div> <!-- /popup-content -->
+
+    </div> <!-- /popup-card -->
+
+    </div> <!-- /cartPopupOverlay -->

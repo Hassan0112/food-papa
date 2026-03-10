@@ -1,0 +1,97 @@
+<div class="admin-container dashboard">
+  <%# -------------------------------
+     # Page header sync (same pattern as Admin)
+     # - If you have header JS reading this, keep it
+     # ------------------------------- %>
+  <div data-page-title="Orders" hidden></div>
+
+  <%# -------------------------------
+     # KPI cards (reuse same component)
+     # Expects: @kpis from Restaurants::OrdersController
+     # ------------------------------- %>
+  <%= render "admin/shared/kpi_cards",
+    title: "Orders",
+    subtitle: "Operational overview for #{current_restaurant.name}",
+    kpis: @kpis %>
+
+  <%# -------------------------------
+     # Orders table card
+     # - Same “table-wrap” and toolbar style
+     # - Restaurant portal should NOT show other restaurants
+     # - Keep columns close to Admin for consistency
+     # ------------------------------- %>
+  <div class="table-wrap" style="margin-top: 1rem;">
+    <div class="table-toolbar">
+      <strong>Orders</strong>
+
+      <%# Quick counter (current page size if paginated) %>
+      <span class="admin-muted"><%= @orders.size %> orders (page)</span>
+    </div>
+
+    <table class="table" aria-label="Orders table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Payment</th>
+          <th>Placed At</th>
+          <th style="text-align:right;">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td><%= order.id %></td>
+
+            <%# Email is the primary identifier %>
+            <td class="email-cell"><%= order.user&.email || "—" %></td>
+
+            <td>$<%= order.total_amount %></td>
+
+            <td>
+              <%# Status badge (reusing your CSS naming convention) %>
+              <span class="fd-role-badge fd-order-status-<%= order.status %>">
+                <%= order.status.to_s.humanize %>
+              </span>
+            </td>
+
+            <td>
+              <%# Payment badge %>
+              <span class="fd-role-badge fd-payment-<%= order.payment_status %>">
+                <%= order.payment_status.to_s.humanize %>
+              </span>
+            </td>
+
+            <td><%= order.created_at.strftime("%d %b %Y %I:%M %p") %></td>
+
+            <td style="text-align:right;">
+              <%= link_to "View",
+                    restaurants_order_path(order),
+                    class: "fd-action-btn",
+                    data: { turbo_frame: "restaurant_content" },
+                    aria: { label: "View order #{order.id}" } %>
+            </td>
+          </tr>
+        <% end %>
+
+        <%# Empty state %>
+        <% if @orders.blank? %>
+          <tr>
+            <td colspan="7" class="admin-muted">No orders found.</td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <%# -------------------------------
+       # Pagination controls
+       # - Keep navigation inside restaurant_content turbo frame
+       # ------------------------------- %>
+    <div style="margin-top: 1rem; display:flex; justify-content:center;" data-turbo-frame="restaurant_content">
+      <%= paginate @orders %>
+    </div>
+  </div>
+</div>

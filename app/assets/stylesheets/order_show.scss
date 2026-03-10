@@ -1,0 +1,83 @@
+.fd-track-container {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 40px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Title */
+.fd-track-title {
+  font-size: 32px;
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Order Info */
+.fd-track-info p {
+  margin: 4px 0;
+  font-size: 16px;
+}
+
+/* Wrapper for bar + steps */
+.fd-track-wrapper {
+  margin-top: 50px;
+  position: relative;
+}
+
+/* Main horizontal bar */
+.fd-track-line {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #e5e5e5;
+  z-index: 1;
+}
+
+/* Steps container */
+.fd-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+/* Each step */
+.fd-step {
+  text-align: center;
+  width: 25%;
+  position: relative;
+}
+
+.fd-step .circle {
+  width: 26px;
+  height: 26px;
+  margin: 0 auto;
+  background: #d7d7d7;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 4px #e5e5e5;
+  transition: 0.3s;
+}
+
+.fd-step span {
+  margin-top: 10px;
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+}
+
+/* Active state */
+.fd-step.active .circle {
+  background: #ff9800;
+  box-shadow: 0 0 0 4px rgba(255,152,0,0.4);
+}
+
+.fd-step.active span {
+  color: #ff9800;
+}
